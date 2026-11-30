@@ -156,7 +156,7 @@ const InfoGrid: React.FC<InfoGridProps> = ({
               hidden: {},
               visible: { transition: { staggerChildren: 0.08 } },
             }}
-            className={`mt-10 grid grid-cols-1 gap-y-6 md:grid-cols-2 gap-x-[68px] xl:mt-[60px] border-b ${xlColClass}`}
+            className={`mt-10 grid grid-cols-1 gap-y-6 md:grid-cols-2 gap-x-[40px] 2xl:gap-x-[68px] xl:mt-[60px] border-b ${xlColClass}`}
           >
             {data.map((item, index) => {
               return (
@@ -192,7 +192,7 @@ const InfoGrid: React.FC<InfoGridProps> = ({
                     </div>
                   </div>
 
-                  <h3 className="lg:mb-6 text-28 leading-[1.214285714285714] text-black min-h-[68px] max-w-[14ch]">
+                  <h3 className="mb-2 lg:mb-6 text-28 leading-[1.214285714285714] text-black">
                     {item.title}
                   </h3> 
 

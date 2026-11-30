@@ -5,9 +5,9 @@ import { getIndustries } from "@/app/lib/services/industries.service";
 import { getCategories } from "@/app/lib/services/categories.service";
 
 export const metadata: Metadata = {
-  title: "Portfolio | GS Digital Dubai",
+  title: "Our Work | Digital Marketing & Web Development Portfolio",
   description:
-    "Explore the GS Digital portfolio of digital marketing, creative, and branding work.",
+    "Explore the GS Digital portfolio featuring digital marketing, web development, performance marketing, and branding projects across diverse industries.",
   robots: { index: true, follow: true },
 };
 

@@ -100,7 +100,7 @@ export const SuccessStories = ({
                   <Link
                     href={
                       item.section == "portfolio"
-                        ? `/portfolio/${formatLinkForPortfolio(item.companyName)}`
+                        ? `/portfolio/${formatLinkForPortfolio(item.slug)}`
                         : `/case-study/${formatLinkForCaseStudy(item.companyName)}`
                     }
                     className="absolute left-0 top-0 h-full w-full"
