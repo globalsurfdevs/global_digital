@@ -7,6 +7,7 @@ import parse from "html-react-parser";
 import { PortfolioHighlight } from "@/app/types/PortfolioHighlights";
 import Link from "next/link";
 import { normalizeWebsiteLink } from "@/app/lib/normalizeWebsiteLink";
+import { totitleSentenceCase } from "@/app/helpers/maintainProperWordings";
 
 const HeroSectionDetails = ({
   data,
@@ -37,8 +38,8 @@ const HeroSectionDetails = ({
               }}
             >
               <div className="grid grid-cols-1 justify-between gap-5 lg:grid-cols-[auto_270px] lg:items-end">
-                <div >
-                  <p className="text-30 fnt-lexend lastptag  text-black leading-[1.5] max-w-[63ch]">
+                <div>
+                  <p className="text-30 fnt-lexend lastptag  max-w-[63ch] leading-[1.5] text-black">
                     {data.portfolio.story ? parse(data.portfolio.story) : null}
                   </p>
                 </div>
@@ -51,44 +52,44 @@ const HeroSectionDetails = ({
                         rel="noopener noreferrer"
                         className="z-2 z-1 group relative mt-8"
                       >
-                      <button className="btn-outline-primary-text-black flex items-center gap-[18px] xl:rounded-[100px] px-[17px] py-[9px] xl:px-[25px] xl:py-[22px] !uppercase fnt-lexend !leading-[1.3] !font-medium text-[16px]  shrink-0">
-                        Visit live website
-                        <svg
-                          width="20"
-                          height="20"
-                          viewBox="0 0 20 20"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                          className=" h-3 w-3 duration-200 ease-in-out group-hover:scale-105 lg:h-[20px] lg:w-[20px]"
-                        >
-                          <g clipPath="url(#clip0_65_58)">
-                            <path
-                              d="M18.7892 1.2749L0.699219 19.0149"
-                              stroke="#E53F30"
-                              strokeWidth="2"
-                              strokeMiterlimit="10"
-                              className="group-hover:white"
-                            />
-                            <path
-                              d="M0.699219 1.2749H18.7892V18.6649"
-                              stroke="#E53F30"
-                              strokeWidth="2"
-                              strokeMiterlimit="10"
-                              className="group-hover:white"
-                            />
-                          </g>
-                          <defs>
-                            <clipPath id="clip0_65_58">
-                              <rect
-                                width="19.79"
-                                height="19.45"
-                                fill="white"
-                                transform="translate(0 0.274902)"
+                        <button className="btn-outline-primary-text-black fnt-lexend flex shrink-0 items-center gap-[18px] px-[17px] py-[9px] text-[16px] !font-medium !uppercase !leading-[1.3] xl:rounded-[100px] xl:px-[25px]  xl:py-[22px]">
+                          Visit live website
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 20 20"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            className=" h-3 w-3 duration-200 ease-in-out group-hover:scale-105 lg:h-[20px] lg:w-[20px]"
+                          >
+                            <g clipPath="url(#clip0_65_58)">
+                              <path
+                                d="M18.7892 1.2749L0.699219 19.0149"
+                                stroke="#E53F30"
+                                strokeWidth="2"
+                                strokeMiterlimit="10"
+                                className="group-hover:white"
                               />
-                            </clipPath>
-                          </defs>
-                        </svg>
-                      </button>
+                              <path
+                                d="M0.699219 1.2749H18.7892V18.6649"
+                                stroke="#E53F30"
+                                strokeWidth="2"
+                                strokeMiterlimit="10"
+                                className="group-hover:white"
+                              />
+                            </g>
+                            <defs>
+                              <clipPath id="clip0_65_58">
+                                <rect
+                                  width="19.79"
+                                  height="19.45"
+                                  fill="white"
+                                  transform="translate(0 0.274902)"
+                                />
+                              </clipPath>
+                            </defs>
+                          </svg>
+                        </button>
                       </Link>
                     ) : null}
                   </div>
@@ -125,8 +126,8 @@ const HeroSectionDetails = ({
                           <p className="title-65 font-400 text-primary duration-500 group-hover:-translate-y-1">
                             {item.number}
                           </p>
-                          <p className="text-77787B pt-[10px] text-[25px] duration-500 group-hover:-translate-y-2 leading-[1.3] lg:pt-[30px]">
-                            {item.text}
+                          <p className="text-77787B pt-[10px] text-[25px] leading-[1.3] duration-500 group-hover:-translate-y-2 lg:pt-[30px]">
+                            {totitleSentenceCase(item.text)}
                           </p>
                         </div>
                       ))}

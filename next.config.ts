@@ -56,105 +56,105 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/performance-marketing", 
-        destination: "/performance-marketing-agency-dubai", 
+        source: "/performance-marketing",
+        destination: "/performance-marketing-agency-dubai",
         permanent: true,
       },
       {
-        source: "/seo", 
-        destination: "/seo-agency-dubai", 
-        permanent: true, 
+        source: "/seo",
+        destination: "/seo-agency-dubai",
+        permanent: true,
       },
       {
-        source: "/social-media", 
-        destination: "/social-media-marketing-agency-dubai", 
-        permanent: true, 
+        source: "/social-media",
+        destination: "/social-media-marketing-agency-dubai",
+        permanent: true,
       },
       {
-        source: "/branding-creative", 
-        destination: "/branding-content-production-agency-dubai", 
-        permanent: true, 
+        source: "/branding-creative",
+        destination: "/branding-content-production-agency-dubai",
+        permanent: true,
       },
       {
-        source: "/marketing-intelligence", 
-        destination: "/ai-data-intelligence-agency-dubai", 
-        permanent: true, 
+        source: "/marketing-intelligence",
+        destination: "/ai-data-intelligence-agency-dubai",
+        permanent: true,
       },
       {
-        source: "/portfolio/telal", 
-        destination: "/portfolio", 
-        permanent: true, 
+        source: "/portfolio/telal",
+        destination: "/portfolio",
+        permanent: true,
       },
       {
-        source: "/portfolio/icatch", 
-        destination: "/portfolio/icatch-graphics", 
-        permanent: true, 
+        source: "/portfolio/qieco",
+        destination: "/portfolio/qiecosmart",
+        permanent: true,
       },
       {
-        source: "/portfolio/qieco", 
-        destination: "/portfolio/qiecosmart", 
-        permanent: true, 
+        source: "/portfolio/icatch-graphics",
+        destination: "/portfolio/icatch",
+        permanent: true,
       },
       // {
-      //   source: "/social-media-marketing-agency-dubai", 
-      //   destination: "/social-media-agency-dubai", 
-      //   permanent: true, 
+      //   source: "/social-media-marketing-agency-dubai",
+      //   destination: "/social-media-agency-dubai",
+      //   permanent: true,
       // },
       // {
-      //   source: "/contact-us", 
-      //   destination: "/lets-talk", 
-      //   permanent: true, 
+      //   source: "/contact-us",
+      //   destination: "/lets-talk",
+      //   permanent: true,
       // },
       // {
-      //   source: "/web-design-development", 
-      //   destination: "/web-design-and-development", 
-      //   permanent: true, 
+      //   source: "/web-design-development",
+      //   destination: "/web-design-and-development",
+      //   permanent: true,
       // },
       {
-        source: "/portfolio/ayka-property-&-facility-management", 
-        destination: "/portfolio/ayka-property-and-facility-management", 
-        permanent: true, 
+        source: "/portfolio/ayka-property-&-facility-management",
+        destination: "/portfolio/ayka-property-and-facility-management",
+        permanent: true,
       },
       {
-        source: "/portfolio/telal-engineering-&-contracting", 
-        destination: "/portfolio", 
-        permanent: true, 
+        source: "/portfolio/telal-engineering-&-contracting",
+        destination: "/portfolio",
+        permanent: true,
       },
       {
-        source: "/lets-talk", 
-        destination: "/contact-us", 
-        permanent: true, 
+        source: "/lets-talk",
+        destination: "/contact-us",
+        permanent: true,
       },
       {
-        source: "/branding", 
-        destination: "/branding-agency-dubai", 
-        permanent: true, 
+        source: "/branding",
+        destination: "/branding-agency-dubai",
+        permanent: true,
       },
 
       // ================================== Industries ==============================================
       {
         source: "/industry",
-        destination: "/industries", 
+        destination: "/industries",
         permanent: true,
       },
       {
         source: "/industry/ecommerce",
-        destination: "/industries/lifestyle-retail-digital-marketing", 
+        destination: "/industries/lifestyle-retail-digital-marketing",
         permanent: true,
       },
       {
         source: "/industry/ecommerce-digital-marketing",
-        destination: "/industries/lifestyle-retail-digital-marketing", 
+        destination: "/industries/lifestyle-retail-digital-marketing",
         permanent: true,
       },
       {
         source: "/industry/construction",
-        destination: "/industries/construction-digital-marketing", 
+        destination: "/industries/construction-digital-marketing",
         permanent: true,
       },
       {
         source: "/industry/b2b",
-        destination: "/industries", 
+        destination: "/industries",
         permanent: true,
       },
       {
@@ -164,12 +164,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/industry/b2b-digital-marketing-services",
-        destination: "/industries", 
+        destination: "/industries",
         permanent: true,
       },
       {
         source: "/industry/digital-marketing-agency-for-hospitality",
-        destination: "/industries", 
+        destination: "/industries",
         permanent: true,
       },
       // ===============================================================================================
@@ -193,42 +193,42 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/digital-marketing",
-        destination: "/digital-marketing-services-dubai", 
+        destination: "/digital-marketing-services-dubai",
         permanent: true,
       },
       {
         source: "/digital-development",
-        destination: "/web-design-development-agency-dubai", 
+        destination: "/web-design-development-agency-dubai",
         permanent: true,
       },
       {
         source: "/content-and-branding",
-        destination: "/branding-content-production-agency-dubai", 
+        destination: "/branding-content-production-agency-dubai",
         permanent: true,
       },
       {
         source: "/blogs/digital-marketing-services",
-        destination: "/digital-marketing-services-dubai", 
+        destination: "/digital-marketing-services-dubai",
         permanent: true,
       },
       {
         source: "/instagram-marketing-dubai",
-        destination: "/social-media-marketing-dubai", 
+        destination: "/social-media-marketing-dubai",
         permanent: true,
       },
       {
         source: "/google-business-profile-dubai",
-        destination: "/local-seo-services-dubai", 
+        destination: "/local-seo-services-dubai",
         permanent: true,
       },
       {
         source: "/generative-engine-optimization",
-        destination: "/generative-engine-optimization-dubai", 
+        destination: "/generative-engine-optimization-dubai",
         permanent: true,
       },
       {
         source: "/marketing-strategy-consulting",
-        destination: "/marketing-automation-agency-dubai", 
+        destination: "/marketing-automation-agency-dubai",
         permanent: true,
       },
       {
@@ -238,12 +238,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/web-app-dev-agency",
-        destination: "/web-app-development-agency-dubai", 
+        destination: "/web-app-development-agency-dubai",
         permanent: true,
       },
       {
         source: "/e-commerce-web-development-company",
-        destination: "/e-commerce-web-development-company-dubai", 
+        destination: "/e-commerce-web-development-company-dubai",
         permanent: true,
       },
       {
@@ -260,12 +260,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/web-design-and-development",
-        destination: "/web-design-development-agency-dubai",//updated
+        destination: "/web-design-development-agency-dubai", //updated
         permanent: true,
       },
       {
         source: "/web-design-and-development-agency",
-        destination: "/web-design-development-agency-dubai",//updated
+        destination: "/web-design-development-agency-dubai", //updated
         permanent: true,
       },
       {
@@ -275,23 +275,23 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/marketing-intelligence-agency-dubai",
-        destination: "/ai-data-intelligence-agency-dubai", 
+        destination: "/ai-data-intelligence-agency-dubai",
         permanent: true,
       },
       // =================================== Sub Services =============================================================================
       {
         source: "/ecommerce-seo-dubai",
-        destination: "/ecommerce-seo-services-dubai", 
+        destination: "/ecommerce-seo-services-dubai",
         permanent: true,
       },
       {
         source: "/influencer-marketing-agency",
-        destination: "/influencer-marketing-agency-dubai", 
+        destination: "/influencer-marketing-agency-dubai",
         permanent: true,
       },
       {
         source: "/local-seo-agency-dubai",
-        destination: "/local-seo-services-dubai", 
+        destination: "/local-seo-services-dubai",
         permanent: true,
       },
       {
@@ -301,57 +301,57 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/branding-agency-dubai",
-        destination: "/branding-and-positioning-agency-dubai", 
+        destination: "/branding-and-positioning-agency-dubai",
         permanent: true,
       },
       {
         source: "/graphic-design-agency-dubai",
-        destination: "/branding-content-production-agency-dubai", 
+        destination: "/branding-content-production-agency-dubai",
         permanent: true,
       },
       {
         source: "/digital-marketing-service-kuwait",
-        destination: "/digital-marketing-services-dubai", 
+        destination: "/digital-marketing-services-dubai",
         permanent: true,
       },
       {
         source: "/engineering-and-infrastructure",
-        destination: "/industries/engineering-infrastructure-digital-marketing", 
+        destination: "/industries/engineering-infrastructure-digital-marketing",
         permanent: true,
       },
       {
         source: "/free-digital-marketing-audit",
-        destination: "/", 
+        destination: "/",
         permanent: true,
       },
       {
         source: "/logo-design-agency-dubai",
-        destination: "/branding-and-positioning-agency-dubai", 
+        destination: "/branding-and-positioning-agency-dubai",
         permanent: true,
       },
       {
         source: "/industries/b2b-digital-marketing-services",
-        destination: "/industries", 
+        destination: "/industries",
         permanent: true,
       },
       {
         source: "/industries/construction",
-        destination: "/industries/construction-digital-marketing", 
+        destination: "/industries/construction-digital-marketing",
         permanent: true,
       },
       {
         source: "/industries/digital-marketing-agency-for-hospitality",
-        destination: "/industries/", 
+        destination: "/industries/",
         permanent: true,
       },
       {
         source: "/industries/ecommerce-digital-marketing",
-        destination: "/industries/lifestyle-retail-digital-marketing", 
+        destination: "/industries/lifestyle-retail-digital-marketing",
         permanent: true,
       },
       {
         source: "/industries/education",
-        destination: "/industries/education-digital-marketing", 
+        destination: "/industries/education-digital-marketing",
         permanent: true,
       },
     ];

@@ -12,6 +12,7 @@ import parse from "html-react-parser";
 import { PortfolioHighlight } from "@/app/types/PortfolioHighlights";
 import Link from "next/link";
 import { normalizeWebsiteLink } from "@/app/lib/normalizeWebsiteLink";
+import { totitleSentenceCase } from "@/app/helpers/maintainProperWordings";
 
 const HeroSection = ({
   data,
@@ -149,7 +150,7 @@ const HeroSection = ({
                             {item.number}
                           </p>
                           <p className="text-77787B pt-[10px] text-[25px] duration-500 group-hover:-translate-y-2 leading-[1.3] lg:pt-[30px]">
-                            {item.text}
+                            {totitleSentenceCase(item.text) }
                           </p>
                         </div>
                       ))}
