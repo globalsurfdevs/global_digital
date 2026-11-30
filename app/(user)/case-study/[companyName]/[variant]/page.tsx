@@ -51,6 +51,7 @@ const page = async ({
     ? await getInstagramFeed(String(data.portfolio._id))
     : [];
 
+    
   return (
     <CaseStudyDetails
       data={data}
