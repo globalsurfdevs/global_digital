@@ -75,6 +75,8 @@ async function graphErrorMessage(res: Response): Promise<string> {
 
 // Posts older than the newest MAX_POSTS can't be picked or shown.
 export const MAX_POSTS = 50;
+// How many of the newest posts show when none have been hand-picked.
+export const DEFAULT_POST_COUNT = 12;
 
 export const instagramCacheTag = (portfolioId: string) =>
   `instagram-${portfolioId}`;

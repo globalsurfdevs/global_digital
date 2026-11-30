@@ -20,6 +20,7 @@ const PortfolioDetails = ({
         endpoint={endpoint}
         successStories={successStories}
         hidePrimaryCta={hidePrimaryCta}
+        instagramPosts={instagramPosts}
       />
     );
   }

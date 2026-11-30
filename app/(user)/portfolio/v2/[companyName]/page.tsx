@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PortfolioDetails from "@/app/components/Portfolio-details";
 import { getNewPortfolioPageData } from "@/app/lib/services/newPortfolio.service";
+import { getInstagramFeed } from "@/app/lib/integrations/instagram/getInstagramFeed";
 
 export async function generateMetadata({
   params,
@@ -45,10 +46,15 @@ export default async function PortfolioV2PreviewPage({
   const data = await getNewPortfolioPageData(companyName, "listed");
   if (!data) notFound();
 
+  const instagramPosts = data.portfolio?._id
+    ? await getInstagramFeed(String(data.portfolio._id))
+    : [];
+
   return (
     <PortfolioDetails
       data={data}
       endpoint={companyName}
+      instagramPosts={instagramPosts}
       isV2Preview
       successStories={data.successStories}
     />
