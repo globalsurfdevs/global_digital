@@ -58,6 +58,8 @@ export default async function PublishedPortfolioPage({
   params: Promise<{ companyName: string }>;
 }) {
   const { companyName } = await params;
+
+ 
   const data = await getNewPortfolioPageData(companyName);
   if (!data?.isPublished) notFound();
   return (
