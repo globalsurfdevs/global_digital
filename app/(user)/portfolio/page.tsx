@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Portfolio from "@/app/components/Portfolio";
-import { getNewPortfolioListing } from "@/app/lib/services/newPortfolio.service";
+import { getPublishedNewPortfolioListing } from "@/app/lib/services/newPortfolio.service";
 import { getIndustries } from "@/app/lib/services/industries.service";
 import { getCategories } from "@/app/lib/services/categories.service";
 
 export const metadata: Metadata = {
-  title: "Portfolio Preview | GS Digital Dubai",
-  description: "Preview the latest GS Digital portfolio pages.",
+  title: "Portfolio | GS Digital Dubai",
+  description:
+    "Explore the GS Digital portfolio of digital marketing, creative, and branding work.",
   robots: { index: true, follow: true },
 };
 
-export default async function PortfolioV2ListingPage() {
+export default async function PortfolioListingPage() {
   const [portfolios, industries, categories] = await Promise.all([
-    getNewPortfolioListing(),
+    getPublishedNewPortfolioListing(),
     getIndustries(),
     getCategories(),
   ]);
@@ -22,7 +23,6 @@ export default async function PortfolioV2ListingPage() {
       data={portfolios}
       industries={industries ?? []}
       categories={categories ?? []}
-      isV2
     />
   );
 }
