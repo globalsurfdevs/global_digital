@@ -4,27 +4,15 @@ import PortfolioDetails from "@/app/components/Portfolio-details";
 import { formatLinkForPortfolio } from "@/app/helpers/formatLink";
 import { getNewPortfolioPageData } from "@/app/lib/services/newPortfolio.service";
 
-async function getPreviewData(slug: string) {
-  const portfolioSlug = slug.toLowerCase().endsWith("-v2")
-    ? slug.slice(0, -3)
-    : slug;
-
-  const newData = await getNewPortfolioPageData(portfolioSlug, "listed");
-
-  return newData;
-}
-
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ companyName: string }>;
 }): Promise<Metadata> {
   const { companyName } = await params;
-  const portfolioSlug = companyName.toLowerCase().endsWith("-v2")
-    ? companyName.slice(0, -3)
-    : companyName;
-  const slug = formatLinkForPortfolio(portfolioSlug);
-  const data = await getPreviewData(portfolioSlug);
+  const slug = formatLinkForPortfolio(companyName);
+  const data = await getNewPortfolioPageData(companyName);
+  if (!data?.isPublished) notFound();
   const portfolio = data?.portfolio;
   const seo = "seo" in (data || {}) ? data?.seo : portfolio?.seo;
   const title = seo?.metaTitle || portfolio?.metaTitle || "Global Surf Digital";
@@ -36,7 +24,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    robots: { index: false, follow: false },
+    robots: { index: true, follow: true },
     alternates: { canonical: `https://www.globalsurf.ae/portfolio/${slug}` },
     openGraph: {
       title: seo?.ogTitle || title,
@@ -64,24 +52,18 @@ export async function generateMetadata({
   };
 }
 
-export default async function PortfolioV2PreviewPage({
+export default async function PublishedPortfolioPage({
   params,
 }: {
   params: Promise<{ companyName: string }>;
 }) {
   const { companyName } = await params;
-
-  const portfolioSlug = companyName.toLowerCase().endsWith("-v2")
-    ? companyName.slice(0, -3)
-    : companyName;
-
-  const data = await getPreviewData(portfolioSlug);
-  if (!data) notFound();
+  const data = await getNewPortfolioPageData(companyName);
+  if (!data?.isPublished) notFound();
   return (
     <PortfolioDetails
       data={data}
-      endpoint={portfolioSlug}
-      isV2Preview
+      endpoint={companyName}
       successStories={"successStories" in data ? data.successStories : []}
     />
   );
