@@ -18,11 +18,13 @@ const PortfolioList = ({
   industries,
   categories,
   isV2 = false,
+  showPagination = false,
 }: {
   data: Portfolio[];
   industries: { _id: string; name: string; subCategories: string[] }[];
   categories: { _id: string; name: string; link: string; sortOrder: number }[];
   isV2?: boolean;
+  showPagination?: boolean;
 }) => {
   // const [portfolios, setPortfolios] = useState<Portfolio[]>([]);
   const [portfolios, setPortfolios] = useState<Portfolio[]>(data);
@@ -455,7 +457,7 @@ const PortfolioList = ({
                 portfolios.map((item, index) => (
                   <motion.div
                     key={index}
-                    className={`w-full ${isV2 && Math.floor(index / pageSize) + 1 !== currentPage ? "hidden" : ""}`}
+                    className={`w-full ${showPagination && Math.floor(index / pageSize) + 1 !== currentPage ? "hidden" : ""}`}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.1 }}
@@ -540,7 +542,7 @@ const PortfolioList = ({
                   </motion.div>
                 ))}
             </div>
-            {isV2 && pageCount > 1 && (
+            {showPagination && pageCount > 1 && (
               <nav
                 aria-label="Portfolio pages"
                 className="mt-10 flex justify-center items-center gap-4 border-t border-gray1/20 pt-6 sm:flex-row"
