@@ -23,6 +23,7 @@ export default async function PortfolioListingPage() {
       data={portfolios}
       industries={industries ?? []}
       categories={categories ?? []}
+      showPagination
     />
   );
 }

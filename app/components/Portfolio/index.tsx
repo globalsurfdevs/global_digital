@@ -7,11 +7,13 @@ const Portfolio = ({
   industries,
   categories,
   isV2 = false,
+  showPagination = false,
 }: {
   data: any;
   industries: { _id: string; name: string; subCategories: string[] }[];
   categories: { _id: string; name: string; link: string; sortOrder: number }[];
   isV2?: boolean;
+  showPagination?: boolean;
 }) => {
   const filtered = isV2
     ? data
@@ -29,6 +31,7 @@ const Portfolio = ({
         industries={industries}
         categories={categories}
         isV2={isV2}
+        showPagination={showPagination}
       />
     </>
   );
