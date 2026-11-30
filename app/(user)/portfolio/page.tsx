@@ -8,7 +8,13 @@ export const metadata: Metadata = {
   title: "Our Work | Digital Marketing & Web Development Portfolio",
   description:
     "Explore the GS Digital portfolio featuring digital marketing, web development, performance marketing, and branding projects across diverse industries.",
-  robots: { index: true, follow: true },
+  alternates: {
+    canonical: "https://www.globalsurf.ae/portfolio",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default async function PortfolioListingPage() {
