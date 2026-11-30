@@ -1,44 +1,28 @@
-import React from "react";
+import type { Metadata } from "next";
 import Portfolio from "@/app/components/Portfolio";
-import { getPublicPortfolioListing } from "@/app/lib/services/portfolio.service";
+import { getNewPortfolioListing } from "@/app/lib/services/newPortfolio.service";
 import { getIndustries } from "@/app/lib/services/industries.service";
 import { getCategories } from "@/app/lib/services/categories.service";
-interface Canonicals {
-  canonical: string;
-}
 
-type Metadata = {
-  title: string;
-  description: string;
-  alternates: Canonicals;
+export const metadata: Metadata = {
+  title: "Portfolio Preview | GS Digital Dubai",
+  description: "Preview the latest GS Digital portfolio pages.",
+  robots: { index: true, follow: true },
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: "Digital Marketing Agency Portfolio | GS Digital Dubai ",
-    description:
-      "Explore GS Digital’s portfolio featuring innovative marketing strategies, creative designs, and impactful branding solutions.",
-    alternates: {
-      canonical: "https://www.globalsurf.ae/portfolio",
-    },
-  };
-}
-const page = async () => {
-  const [portfolio, industries, categories] = await Promise.all([
-    getPublicPortfolioListing(),
+export default async function PortfolioV2ListingPage() {
+  const [portfolios, industries, categories] = await Promise.all([
+    getNewPortfolioListing(),
     getIndustries(),
     getCategories(),
   ]);
 
   return (
-    <>
-      <Portfolio
-        data={portfolio}
-        industries={industries ?? []}
-        categories={categories ?? []}
-      />
-    </>
+    <Portfolio
+      data={portfolios}
+      industries={industries ?? []}
+      categories={categories ?? []}
+      isV2
+    />
   );
-};
-
-export default page;
+}

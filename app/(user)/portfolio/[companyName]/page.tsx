@@ -1,13 +1,18 @@
-import React from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import PortfolioDetails from "@/app/components/Portfolio-details";
 import { formatLinkForPortfolio } from "@/app/helpers/formatLink";
-import type { Metadata } from "next";
-import {
-  getOldPortfolioBySlug,
-  getOldPortfolioSuccessStories,
-  resolvePortfolioBySlug,
-} from "@/app/lib/services/portfolio.service";
 import { getNewPortfolioPageData } from "@/app/lib/services/newPortfolio.service";
+
+async function getPreviewData(slug: string) {
+  const portfolioSlug = slug.toLowerCase().endsWith("-v2")
+    ? slug.slice(0, -3)
+    : slug;
+
+  const newData = await getNewPortfolioPageData(portfolioSlug, "listed");
+
+  return newData;
+}
 
 export async function generateMetadata({
   params,
@@ -15,114 +20,69 @@ export async function generateMetadata({
   params: Promise<{ companyName: string }>;
 }): Promise<Metadata> {
   const { companyName } = await params;
-  const isV2Preview = companyName.toLowerCase().endsWith("-v2");
-  const slug = isV2Preview ? companyName.slice(0, -3) : companyName;
-
-  const resolved = isV2Preview ? null : await resolvePortfolioBySlug(slug);
-  const previewNewData = isV2Preview
-    ? await getNewPortfolioPageData(slug, "listed")
-    : null;
-  const portfolio =
-    resolved?.data.portfolio ||
-    previewNewData?.portfolio;
-  const seo = resolved?.source === "new"
-    ? resolved.data.seo
-    : previewNewData?.seo || portfolio?.seo;
-
-  const defaultTitle = "Global Surf Digital";
-  const title = seo?.metaTitle || portfolio?.metaTitle || defaultTitle;
+  const portfolioSlug = companyName.toLowerCase().endsWith("-v2")
+    ? companyName.slice(0, -3)
+    : companyName;
+  const slug = formatLinkForPortfolio(portfolioSlug);
+  const data = await getPreviewData(portfolioSlug);
+  const portfolio = data?.portfolio;
+  const seo = "seo" in (data || {}) ? data?.seo : portfolio?.seo;
+  const title = seo?.metaTitle || portfolio?.metaTitle || "Global Surf Digital";
   const description =
-    seo?.metaDescription || portfolio?.metaDescription || defaultTitle;
-  const ogTitle = seo?.ogTitle || portfolio?.ogTitle || title;
-  const ogDescription =
-    seo?.ogDescription || portfolio?.ogDescription || description;
-  const twitterTitle = seo?.twitterTitle || portfolio?.twitterTitle || ogTitle;
-  const twitterDescription =
-    seo?.twitterDescription || portfolio?.twitterDescription || ogDescription;
+    seo?.metaDescription || portfolio?.metaDescription || "Global Surf Digital";
   const bannerImage =
-    (resolved?.source === "new" ? resolved.data.portfolio.newBannerImage : undefined) ||
-    portfolio?.bannerImage ||
-    portfolio?.newBannerImage;
-  const openGraphImages = seo?.ogImage
-    ? [seo.ogImage]
-    : bannerImage
-      ? [bannerImage]
-      : undefined;
-  const twitterImages = seo?.twitterImage
-    ? [seo.twitterImage]
-    : openGraphImages;
+    portfolio?.newBannerImage || portfolio?.bannerImage || undefined;
 
   return {
     title,
     description,
-    alternates: {
-      canonical: `https://www.globalsurf.ae/portfolio/${formatLinkForPortfolio(slug)}`,
-    },
-    robots: isV2Preview
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
+    robots: { index: false, follow: false },
+    alternates: { canonical: `https://www.globalsurf.ae/portfolio/${slug}` },
     openGraph: {
-      title: ogTitle,
-      description: ogDescription,
-      url: `https://www.globalsurf.ae/portfolio/${formatLinkForPortfolio(slug)}`,
+      title: seo?.ogTitle || title,
+      description: seo?.ogDescription || description,
+      url: `https://www.globalsurf.ae/portfolio/${slug}`,
       siteName: "GS Digital",
       locale: "en_AE",
       type: "website",
-      images: openGraphImages?.map((url) => ({ url, alt: seo?.ogImageAlt })),
+      images: seo?.ogImage || bannerImage
+        ? [{ url: seo?.ogImage || bannerImage!, alt: seo?.ogImageAlt }]
+        : undefined,
     },
     twitter: {
-      card: twitterImages ? "summary_large_image" : "summary",
+      card: seo?.twitterImage || bannerImage ? "summary_large_image" : "summary",
       site: "@GlobalSurf_D",
-      title: twitterTitle,
-      description: twitterDescription,
-      images: twitterImages?.map((url) => ({
-        url,
-        alt: seo?.ogImageAlt,
-      })),
+      title: seo?.twitterTitle || title,
+      description: seo?.twitterDescription || description,
+      images: seo?.twitterImage || bannerImage
+        ? [{
+            url: seo?.twitterImage || bannerImage!,
+            alt: seo?.ogImageAlt,
+          }]
+        : undefined,
     },
   };
 }
 
-export default async function PortfolioPage({
+export default async function PortfolioV2PreviewPage({
   params,
 }: {
   params: Promise<{ companyName: string }>;
 }) {
   const { companyName } = await params;
-  const isV2Preview = companyName.toLowerCase().endsWith("-v2");
-  const slug = isV2Preview ? companyName.slice(0, -3) : companyName;
 
-  if (isV2Preview) {
-    const newData = await getNewPortfolioPageData(slug, "listed");
-    if (!newData) return <div>Portfolio not found</div>;
-    return (
-      <PortfolioDetails
-        data={newData}
-        endpoint={slug}
-        hidePrimaryCta
-        isV2Preview
-        successStories={newData.successStories}
-      />
-    );
-  }
+  const portfolioSlug = companyName.toLowerCase().endsWith("-v2")
+    ? companyName.slice(0, -3)
+    : companyName;
 
-  const resolved = await resolvePortfolioBySlug(slug);
-  if (!resolved) return <div>Portfolio not found</div>;
-
-  const successStories = resolved.source === "new"
-    ? resolved.data.successStories
-    : await getOldPortfolioSuccessStories({
-        companyId: resolved.data.portfolio._id,
-        slug,
-        relatedPortfolioIds: resolved.data.portfolio.relatedPortfolios?.portfolio,
-      });
-
+  const data = await getPreviewData(portfolioSlug);
+  if (!data) notFound();
   return (
     <PortfolioDetails
-      data={resolved.data}
-      endpoint={slug}
-      hidePrimaryCta
-      successStories={successStories}
+      data={data}
+      endpoint={portfolioSlug}
+      isV2Preview
+      successStories={"successStories" in data ? data.successStories : []}
     />
   );
 }
