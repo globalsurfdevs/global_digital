@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import PortfolioDetails from "@/app/components/Portfolio-details";
 import { formatLinkForPortfolio } from "@/app/helpers/formatLink";
 import { getNewPortfolioPageData } from "@/app/lib/services/newPortfolio.service";
+import { getInstagramFeed } from "@/app/lib/integrations/instagram/getInstagramFeed";
 
 export async function generateMetadata({
   params,
@@ -62,10 +63,16 @@ export default async function PublishedPortfolioPage({
  
   const data = await getNewPortfolioPageData(companyName);
   if (!data?.isPublished) notFound();
+  // Fetched on the server so the feed is in the first HTML. Empty when
+  // Instagram isn't connected, in which case the section is not shown.
+  const instagramPosts = data.portfolio?._id
+    ? await getInstagramFeed(String(data.portfolio._id))
+    : [];
   return (
     <PortfolioDetails
       data={data}
       endpoint={companyName}
+      instagramPosts={instagramPosts}
       successStories={"successStories" in data ? data.successStories : []}
     />
   );

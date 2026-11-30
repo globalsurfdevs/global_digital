@@ -120,7 +120,7 @@ async function connectByUsername(portfolioId: unknown, rawUsername: string) {
     !isValidInstagramUsername(username)
   ) {
     return NextResponse.json(
-      { error: "Enter the Instagram username without spaces, e.g. fayizz.ch" },
+      { error: "Enter the Instagram username without spaces, e.g. clientname" },
       { status: 400 },
     );
   }

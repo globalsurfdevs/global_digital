@@ -5,12 +5,11 @@ import InstagramConnection from "@/app/models/InstagramConnection";
 import {
   fetchBusinessDiscoveryPosts,
   fetchInstagramPosts,
+  DEFAULT_POST_COUNT,
   getAgencyCredentials,
   instagramCacheTag,
   type InstagramPost,
 } from "./instagram";
-
-const DEFAULT_POST_COUNT = 12;
 
 export type StoredConnection = {
   accessToken?: string;

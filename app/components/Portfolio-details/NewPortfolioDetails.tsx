@@ -6,6 +6,7 @@ import ResultDetails from "./ResultDetails";
 import CtaDetailsTwo from "./CtaDetailsTwo";
 import CtaDetailsone from "./CtaDetailsone";
 import WhatWeDelivered from "./WhatWeDelivered";
+import SocialMediaInstagram from "./SocialMediaInstagram";
 import { SuccessStoriesPortfolio } from "../SuccessStories/SuccessStoriesPortfolio";
 import type { PortfolioDetailsProps } from "./PortfolioDetails.types";
 
@@ -14,9 +15,10 @@ const NewPortfolioDetails = ({
   endpoint,
   successStories,
   hidePrimaryCta,
+  instagramPosts,
 }: Pick<
   PortfolioDetailsProps,
-  "data" | "endpoint" | "successStories" | "hidePrimaryCta"
+  "data" | "endpoint" | "successStories" | "hidePrimaryCta" | "instagramPosts"
 >) => {
   const previewImages =
     data.portfolio.previewImage?.images.filter(Boolean) ?? [];
@@ -107,6 +109,14 @@ const NewPortfolioDetails = ({
       {/* {!hidePrimaryCta &&
         data.portfolio.sectionVisibility?.primaryCta !== false &&
         hasConfiguredPrimaryCta && <CtaDetailsone data={newData} />} */}
+      {/* Only shown once Instagram is connected and has posts. */}
+      {instagramPosts && instagramPosts.length > 0 && (
+        <SocialMediaInstagram
+          data={newData}
+          instagramPosts={instagramPosts}
+          flush
+        />
+      )}
       {data.portfolio.sectionVisibility?.relatedPortfolios !== false &&
         (data.portfolio.sectionVisibility === undefined ||
           successStories?.length) && (
