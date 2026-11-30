@@ -54,13 +54,11 @@ export const getFeaturedPortfolios = unstable_cache(
 
 /** Public list: published records from the new collection first, then old records. */
 export async function getPublicPortfolioListing() {
-  const [newPortfolios, oldPortfolios] = await Promise.all([
-    getPublishedNewPortfolioListing(),
+  const [oldPortfolios] = await Promise.all([
     getPortfolio(),
   ]);
 
   return [
-    ...newPortfolios,
     ...oldPortfolios.map((portfolio: PortfolioData) => ({
       ...portfolio,
       portfolioSource: "old" as const,
