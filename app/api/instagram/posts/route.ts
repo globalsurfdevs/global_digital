@@ -31,8 +31,12 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ posts });
   } catch (error) {
     console.error("Instagram post list failed:", error);
+    // The reason comes from Meta or our own config check and never contains a
+    // token, so it's safe to show an admin. Production strips console output,
+    // so this is the only place the cause becomes visible there.
+    const reason = error instanceof Error ? error.message : "unknown error";
     return NextResponse.json(
-      { error: "Could not load posts from Instagram" },
+      { error: `Could not load posts from Instagram. (${reason})` },
       { status: 502 },
     );
   }
