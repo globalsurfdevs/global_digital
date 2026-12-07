@@ -41,10 +41,13 @@ const SlideImage = ({
   src,
   alt,
   badge,
+  contain = false,
 }: {
   src: string;
   alt: string;
   badge?: Badge;
+  /** Show the whole picture instead of cropping it to fill the 4:5 box. */
+  contain?: boolean;
 }) => {
   const [loaded, setLoaded] = useState(false);
 
@@ -54,6 +57,20 @@ const SlideImage = ({
         loaded ? "" : "animate-pulse"
       }`}
     >
+      {contain && (
+        // A soft blurred copy fills the sides, so a tall reel thumbnail sits
+        // in the card without losing its top or bottom.
+        <Image
+          src={src}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="64px"
+          className={`scale-125 object-cover blur-2xl transition-opacity duration-300 ${
+            loaded ? "opacity-70" : "opacity-0"
+          }`}
+        />
+      )}
       <Image
         src={src}
         alt={alt}
@@ -64,7 +81,9 @@ const SlideImage = ({
           if (img?.complete) setLoaded(true);
         }}
         onLoad={() => setLoaded(true)}
-        className={`object-cover transition-opacity duration-300 ease-linear ${
+        className={`${
+          contain ? "object-contain" : "object-cover"
+        } transition-opacity duration-300 ease-linear ${
           loaded ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -181,7 +200,12 @@ const SocialMediaInstagram = ({
               >
                 {slides.map((item, index) => {
                   const image = (
-                    <SlideImage src={item.src} alt={item.alt} badge={item.badge} />
+                    <SlideImage
+                      src={item.src}
+                      alt={item.alt}
+                      badge={item.badge}
+                      contain={item.badge === "video"}
+                    />
                   );
                   const post = item.post;
                   return (
