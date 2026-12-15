@@ -5,9 +5,12 @@ import Contact from "../models/Contact";
 import { getToEmail } from "../helpers/getToEmail";
 import { sendMailWithAttachments } from "../helpers/sendMailWithAttatchments";
 
-export async function submitContact(formData: FormData) {
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+export async function submitContact(
+  formData: FormData,
+): Promise<{ success: boolean; message?: string }> {
   try {
-    await connectDb();
     const data = {
       name: formData.get("SingleLine") as string,
       email: formData.get("Email") as string,
@@ -19,6 +22,26 @@ export async function submitContact(formData: FormData) {
       page_url: formData.get("SingleLine2") as string,
     };
 
+    // Every field is mandatory. The browser enforces this too, but the server
+    // must not rely on it: a direct request skips the form entirely.
+    const filled = (value: string | null | undefined) =>
+      typeof value === "string" && value.trim() !== "" && value.trim() !== "-Select-";
+    const complete =
+      filled(data.name) &&
+      data.name.trim().length >= 3 &&
+      filled(data.email) &&
+      EMAIL_REGEX.test(data.email.trim()) &&
+      filled(data.company) &&
+      filled(data.phone) &&
+      data.phone.replace(/\D/g, "").length >= 5 &&
+      filled(data.budget) &&
+      filled(data.service) &&
+      filled(data.message);
+    if (!complete) {
+      return { success: false, message: "Please fill in all fields." };
+    }
+
+    await connectDb();
     const contact = await Contact.create(data);
 
     if (!contact) {

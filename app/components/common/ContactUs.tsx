@@ -82,6 +82,21 @@ const ContactUs = () => {
       return;
     }
 
+    // Every field is mandatory. The browser already blocks empty ones; this
+    // also catches whitespace-only text and an unselected dropdown.
+    const submitted = new FormData(e.currentTarget);
+    const allFilled = ["SingleLine1", "Dropdown", "Dropdown1", "MultiLine"].every(
+      (field) => {
+        const value = String(submitted.get(field) ?? "").trim();
+        return value !== "" && value !== "-Select-";
+      },
+    );
+    if (!allFilled) {
+      setError("Please fill in all fields.");
+      return;
+    }
+    setError("");
+
     const captchaValue = recaptcha?.current?.getValue();
     if (!captchaValue) {
       setError("Please verify yourself to continue");
@@ -99,7 +114,7 @@ const ContactUs = () => {
       if (result.success) {
         window.location.replace("/thank-you");
       } else {
-        alert("Something went wrong, try again later");
+        alert(result.message ?? "Something went wrong, try again later");
       }
     } catch (err) {
       console.error(err);
@@ -283,6 +298,7 @@ const ContactUs = () => {
                   <input
                     type="text"
                     name="SingleLine1"
+                    required
                     onChange={handleChange}
                     maxLength={255}
                     className=" gry-placeholder w-full border-b border-gray-300  bg-dgray px-0 pb-3   focus:border-gray-300 focus:ring-0"
@@ -408,10 +424,12 @@ const ContactUs = () => {
                   )} */}
                     <select
                       name="Dropdown"
+                      required
+                      defaultValue=""
                       onChange={handleChange}
                       className="w-full  border-x-0 border-b border-t-0 border-gray-300 bg-transparent pl-0 pr-3 outline-none focus:border-dgray focus:outline-none focus:ring-1 focus:ring-dgray"
                     >
-                      <option value="-Select-">Select Your Budget</option>
+                      <option value="" disabled hidden>Select Your Budget</option>
                       <option value="AED < 5000">AED &lt; 5000</option>
                       <option value="AED 5000 - 10000">AED 5000 - 10000</option>
                       <option value="AED 10000 - 20000">
@@ -510,10 +528,12 @@ const ContactUs = () => {
                   )} */}
                     <select
                       name="Dropdown1"
+                      required
+                      defaultValue=""
                       onChange={handleChange}
                       className="w-full border-x-0  border-b border-t-0 border-gray-300 bg-transparent  pl-0 pr-3 focus:border-dgray focus:outline-none focus:ring-1 focus:ring-dgray"
                     >
-                      <option value="-Select-">Service Looking for</option>
+                      <option value="" disabled hidden>Service Looking for</option>
                       <option value="Performance Marketing">
                         Performance Marketing
                       </option>
@@ -539,6 +559,7 @@ const ContactUs = () => {
                 </label>
                 <textarea
                   name="MultiLine"
+                  required
                   onChange={handleChange}
                   maxLength={65535}
                   placeholder="Tell us about your project. What problems can we help you solve?"
