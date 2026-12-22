@@ -4,7 +4,7 @@ const {title,ibrTitle,items} = caseStudyMainData.headlineResultsData
 const HeadlineResults = () => {
   return ( 
     <section className="py-120 bg-black">
-      <div className="container">
+      <div className="container"> 
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_2fr] 2xl:grid-cols-[502px_904px] gap-5 xl:gap-20 2xl:gap-[214px]">
           <div>
             <div className="flex items-center gap-4">
