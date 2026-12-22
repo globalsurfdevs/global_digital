@@ -1,10 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
+import CaseStudyCard from "./CaseStudyCard";
 import { useState } from "react";
-import Link from "next/link";
-import { formatLinkForCaseStudy } from "@/app/helpers/formatLink";
 import { caseStudies as data } from "./data";
 
 const industries = [...new Set(data.map(({ industry }) => industry))];
@@ -57,42 +55,7 @@ const CaseStudyList = () => {
                       },
                     }}
                   >
-                    <Link
-                      href={`/case-study/${formatLinkForCaseStudy(item.slug)}`}
-                      className="portfolio-card group relative isolate flex min-h-[300px] flex-col overflow-hidden rounded-[10px] px-[40px] pb-[50px] pt-[40px] md:min-h-[500px]"
-                    >
-                      <div className="absolute inset-0 z-0 bg-[#DEDEDE] after:absolute after:inset-0 after:bg-[linear-gradient(180deg,transparent_0%,rgba(0,0,0,0.8)_100%)]">
-                        <Image
-                          src={item.coverImage}
-                          alt=""
-                          className="h-full w-full object-cover"
-                          fill
-                        />
-                      </div>
-                      <div className="relative z-10 flex flex-1 flex-col items-start justify-between">
-                        <div className="relative cursor-pointer rounded-3xl bg-gray1 px-4 py-2 duration-300 ease-in-out group-hover:-translate-x-[-3px] group-hover:bg-primary group-hover:shadow-lg">
-                          <div className="uppercase text-white">
-                            <p className="text-font14 text-white">
-                              {item.industry}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="relative grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-4 [overflow-wrap:anywhere]">
-                          <Image
-                            src="/icons/top-right-white-arrow.svg"
-                            alt=""
-                            width={20}
-                            height={20}
-                            className="col-start-2 h-auto w-7 self-end brightness-0 invert [grid-row:1/3] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:translate-x-1.5 motion-safe:group-hover:-translate-y-1.5 motion-safe:group-focus-visible:translate-x-1.5 motion-safe:group-focus-visible:-translate-y-1.5 md:w-[20px]"
-                          />
-                          <h3 className="text-30 mb-1 text-white duration-200 duration-200 duration-300 ease-in-out ease-in-out ease-in-out md:mb-2">
-                            {item.companyName}
-                          </h3>
-
-                          <p className="text-19 text-white">{item.categories.join(" · ")}</p>
-                        </div>
-                      </div>
-                    </Link>
+                    <CaseStudyCard item={item} />
                   </motion.div>
                 ))}
             </div>

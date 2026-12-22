@@ -154,7 +154,12 @@ const config = {
       spacing: {
         "140": "140px",
         "75": "75px",
+        "40": "var(--spacing-40)",
+        "50": "var(--spacing-50)",
         "60": "60px",
+        "30": "var(--spacing-30)",
+        "80": "var(--spacing-80)",
+        "120": "var(--spacing-120)",
       },
     },
   },
