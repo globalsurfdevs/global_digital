@@ -22,7 +22,7 @@ const HeroSection = () => {
             <div className="h-full w-full text-font80 lg:col-span-2 lg:text-left xl:col-span-3">
               <h1 className="title-80">Results</h1>
             </div>
-            <div className="flex h-full w-full   items-center pb-0 pt-4   lg:col-span-6 lg:py-4 xl:col-span-5">
+            <div className="flex h-full w-full   items-center pb-0 pt-4 lg:col-span-6 lg:py-4 xl:col-span-5">
               <p className="text-30 text-gray1">
                 Each case study reflects our focus on measurable growth —
                 translating strategy and creativity into tangible business

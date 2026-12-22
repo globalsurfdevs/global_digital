@@ -75,7 +75,7 @@ const config = {
       colors: {
         primary: "#E63E31",
         bglight: "#f9f9f9",
-        gray1: "#77787B",
+        gray1: "var(--color-gray1)",
         dgray: "#F2F2F2",
         white: "#ffffff",
         gray2: "#424242",
