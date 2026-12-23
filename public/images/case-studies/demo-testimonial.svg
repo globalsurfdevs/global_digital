@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550">
+  <defs>
+    <pattern id="grid" width="70" height="70" patternUnits="userSpaceOnUse">
+      <path d="M0 70V0h70" fill="none" stroke="#fff" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="550" fill="#591913"/>
+  <rect width="960" height="550" fill="url(#grid)"/>
+  <g font-family="Arial,sans-serif" font-weight="bold" fill="#fff" opacity=".6">
+    <text x="54" y="267" font-size="63">Hear From</text>
+    <text x="54" y="340" font-size="63">Our Partners</text>
+    <text x="54" y="478" font-size="32" font-style="italic">BAFCO</text>
+    <text x="817" y="495" font-size="19">DEMO</text>
+  </g>
+  <path d="M580 85h248v364H705V327H580z" fill="#2e100f"/>
+  <path d="M615 290l55-54 50 19 72-100m-45 0h45v45" fill="none" stroke="#e63e31" stroke-width="9"/>
+</svg>

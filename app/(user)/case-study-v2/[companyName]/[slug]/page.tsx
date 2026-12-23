@@ -11,5 +11,5 @@ export default async function Page({
   const service = caseStudyMainData.serviceCards.find((card) => card.slug === slug);
   if (!service) notFound();
 
-  return <CaseStudySubV2 title={service.name} />;
+  return <CaseStudySubV2 />;
 }

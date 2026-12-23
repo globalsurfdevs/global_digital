@@ -1,8 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 
 type Props = {
+  inline?: boolean;
+  playIcon?: React.ReactNode;
+  overlayColor?: string;
   data?: {
     portfolio?: {
       video?: string;
@@ -34,12 +38,14 @@ const getEmbedUrl = (url?: string) => {
 };
 
 export default function YtVideo({
+  inline = false,
+  playIcon,
+  overlayColor,
   data,
   video,
   videoId,
   title,
   thumbnail,
-  className,
 }: Props) {
   const [playing, setPlaying] = useState(false);
 
@@ -52,15 +58,16 @@ export default function YtVideo({
     `https://i.ytimg.com/vi/${extractYouTubeId(videoUrl)}/maxresdefault.jpg`;
 
   const embedUrl = getEmbedUrl(videoUrl);
-  if (!embedUrl) return null;
+  const localVideo = videoUrl.startsWith("/") && /\.(mp4|webm)$/i.test(videoUrl);
+  if (!embedUrl && !localVideo) return null;
 
   return (
     <>
-      <div className="container mx-auto mb-12 lg:mb-[150px]">
-        <h2 className="title-65 mb-3 lg:mb-[30px]">{heading}</h2>
+      <div className={inline ? "absolute inset-0" : "container mx-auto mb-12 lg:mb-[150px]"}>
+        {!inline && <h2 className="title-65 mb-3 lg:mb-[30px]">{heading}</h2>}
 
         <div className="">
-          <div className="relative mb-12 aspect-video h-[220px] w-full overflow-hidden md:h-[350px] lg:mb-0 lg:h-[450px] xl:h-[800px]">
+          <div className={inline ? "absolute inset-0" : "relative mb-12 aspect-video h-[220px] w-full overflow-hidden md:h-[350px] lg:mb-0 lg:h-[450px] xl:h-[800px]"}>
             {/* <div className="relative w-full aspect-video bg-gray-100"> */}
             {!playing ? (
               <button
@@ -69,30 +76,43 @@ export default function YtVideo({
                 aria-label="Play video"
                 className="group absolute inset-0 flex items-center justify-center"
               >
-                <img
+                <Image
+                  fill
+                  unoptimized
                   src={thumb}
                   alt={heading}
                   className="h-full w-full object-cover"
                   loading="lazy"
                 />
 
-                {/* <span className="absolute inset-0 bg-black/40 transition-opacity group-hover:bg-black/30" /> */}
+                {overlayColor && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={{ backgroundColor: overlayColor }}
+                  />
+                )}
 
                 <span className="absolute z-10 flex items-center justify-center">
-                  <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white/20 backdrop-blur-md">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="h-10 w-10 text-white"
-                    >
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
+                  <span className={inline ? "grid size-14 place-items-center rounded-full bg-white text-black xl:size-[88px]" : "flex h-20 w-20 items-center justify-center rounded-full bg-white/20 backdrop-blur-md"}>
+                    {playIcon ?? (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className={inline ? "size-6" : "h-10 w-10 text-white"}
+                      >
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    )}
                   </span>
                 </span>
               </button>
+            ) : localVideo ? (
+              <video className="absolute inset-0 h-full w-full bg-black" src={videoUrl} aria-label={heading} autoPlay playsInline controls />
             ) : (
               <iframe
+                title={heading}
                 src={embedUrl}
                 allow="autoplay; fullscreen"
                 className="absolute inset-0 h-full w-full "

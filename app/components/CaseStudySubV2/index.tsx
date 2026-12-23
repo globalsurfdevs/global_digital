@@ -1,17 +1,36 @@
-import Image from "next/image";
-import Link from "next/link";
-import { caseStudyMainData } from "../CaseStudyMainV2/data";
+import OtherCaseStudies from "../CaseStudyMainV2/OtherCaseStudies";
+import ProjectCTA from "../CaseStudyMainV2/ProjectCTA";
+import HeroSection from "./HeroSection";
+import KeyResults from "./KeyResults";
+import InsightSection from "./InsightSection";
+import Approach from "./Approach";
+import TrafficComparison from "./TrafficComparison";
+import AISearch from "./AISearch";
+import Testimonial from "./Testimonial";
+import Takeaways from "./Takeaways";
+import FAQ from "../PerformanceMarketing/FAQ";
+import { caseStudySubData } from "./data";
 
-export default function CaseStudySubV2({ title }: { title: string }) {
+export default function CaseStudySubV2() {
   return (
-    <section className="container mx-auto py-16 lg:py-[130px]">
-      <Link className="text-gray1 hover:text-primary" href="/case-study-v2/bafco">
-        ← {caseStudyMainData.companyName}
-      </Link>
-      <h1 className="title-70 mb-10 mt-8">{title}</h1>
-      <div className="relative aspect-video overflow-hidden rounded-[10px]">
-        <Image src={caseStudyMainData.coverImage} alt="" fill className="object-cover" />
+    <>
+      <HeroSection />
+      <KeyResults />
+      <InsightSection {...caseStudySubData.challenge} />
+      <Approach />
+      <TrafficComparison />
+      <AISearch />
+      <InsightSection {...caseStudySubData.results} />
+      <Testimonial />
+      <Takeaways />
+      <FAQ data={caseStudySubData.faq} defActive="1" fullSpace page="service" />
+      <div className="container">
+        <hr className="border-black/10" />
       </div>
-    </section>
+      <div className="pt-120">
+        <OtherCaseStudies data={caseStudySubData.otherCaseStudies} />
+      </div>
+      <ProjectCTA data={caseStudySubData.projectCTA} />
+    </>
   );
 }

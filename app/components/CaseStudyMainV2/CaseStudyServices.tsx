@@ -1,3 +1,5 @@
+import SectionTitle from "../common/SectionTitle";
+import SectionLabel from "../common/SectionLabel";
 import Link from "next/link";
 import Image from "next/image";
 import { caseStudyMainData } from "./data";
@@ -9,11 +11,8 @@ const CaseStudyServices = () => {
   return ( 
     <section className="pt-120 relative mb-120">
       <div className="container  relative">
-        <div className="flex items-center gap-4 mb-[30px]">
-          <p className="text-gray1 uppercase text-28 leading-[1.607142857142857]">{ibrTitle}</p>
-          <span className="bg-primary block w-[20px] h-[20px]"></span>
-        </div>
-        <h2 className="text-60 leading-[1.083333333333333] mb-4 xl:mb-[42px]">{title}</h2>
+        <SectionLabel title={ibrTitle} className="mb-[30px] gap-4" />
+        <SectionTitle title={title} className="mb-4 xl:mb-[42px]" />
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-[30px] pb-120">
           {
             items.map((item,index)=>(
