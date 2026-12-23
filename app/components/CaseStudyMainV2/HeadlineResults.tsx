@@ -1,3 +1,5 @@
+import SectionTitle from "../common/SectionTitle";
+import SectionLabel from "../common/SectionLabel";
 import { caseStudyMainData } from "./data";
 
 const {title,ibrTitle,items} = caseStudyMainData.headlineResultsData 
@@ -7,11 +9,8 @@ const HeadlineResults = () => {
       <div className="container"> 
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_2fr] 2xl:grid-cols-[502px_904px] gap-5 xl:gap-20 2xl:gap-[214px]">
           <div>
-            <div className="flex items-center gap-4">
-              <p className="text-gray1 uppercase text-28 leading-[1.607142857142857]">{ibrTitle}</p>
-              <span className="bg-primary block w-[20px] h-[20px]"></span>
-            </div>
-            <h2 className="text-white text-60 leading-[1.083333333333333] mt-[30px] -tracking-[0.025em]">{title}</h2>
+            <SectionLabel title={ibrTitle} className="gap-4" />
+            <SectionTitle title={title} className="mt-[30px] text-white" />
           </div>
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-80">
             {

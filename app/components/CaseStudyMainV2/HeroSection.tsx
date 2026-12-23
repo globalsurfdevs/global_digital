@@ -1,3 +1,4 @@
+import SectionTitle from "../common/SectionTitle";
 import Image from "next/image";
 import { caseStudyMainData } from "./data";
 
@@ -29,7 +30,7 @@ export default function HeroSection() {
         </div>
         <div className="pt-8 flex w-full">
           <div>
-            <h2 className="text-19 mb-[5px] font-medium text-[#9CA3AF] leading-[1.5]">Services</h2>
+            <SectionTitle title="Services" variant="small" className="mb-[5px]" />
             {heroData.services.map((service) => (
               <button key={service} className="border border-primary rounded-full text-19 text-black leading-[1.5] py-[9.5px] px-[17px] font-normal hover:border-primary/50">
                 {service}

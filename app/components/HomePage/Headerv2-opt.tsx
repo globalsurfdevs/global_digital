@@ -45,15 +45,15 @@ const Header = ({ navigation }: { navigation: HeaderNavigationPillar[] }) => {
   // Mobile/desktop switching is done in CSS (lg breakpoint), not JS, so both
   // layouts are in the server HTML and nothing is swapped after hydration.
   useEffect(() => {
-    // Use ResizeObserver for header height — more accurate than resize event
-    const ro = new ResizeObserver((entries) => {
-      const height = entries[0]?.contentRect.height ?? 0;
+    // Reserve the full fixed header height, including responsive padding.
+    const ro = new ResizeObserver(([entry]) => {
+      const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.target.getBoundingClientRect().height;
       if (parentRef.current) {
         parentRef.current.style.paddingTop = `${height}px`;
       }
     });
 
-    if (headerRef.current) ro.observe(headerRef.current);
+    if (headerRef.current) ro.observe(headerRef.current, { box: "border-box" });
     return () => ro.disconnect();
   }, []);
 

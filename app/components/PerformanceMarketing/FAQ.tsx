@@ -112,8 +112,7 @@ const FAQ: React.FC<PartnerListProps> = ({
             className={`grid grid-cols-1 py-8 md:py-[50px] ${py === "90" ? "lg:py-[90px]" : "lg:py-[120px]"} xl:grid-cols-8  ${page == "service" ? "gap-10" : ""}`}
           >
             <div className="col-span-2  mb-5 xl:mb-0">
-              <h2
-                className={`text-60 ${page == "service" ? "leading-[1.083333333333333] tracking-[-0.025em]" : ""} text-[length:var(--text-60-sm)]`}
+              <h2 className={`text-60 ${page == "service" ? "leading-[1.083333333333333] tracking-[-0.025em]" : ""} text-[length:var(--text-60)]`}
               >
                 {!title && "FAQ"}
                 {title}
@@ -155,16 +154,16 @@ const FAQ: React.FC<PartnerListProps> = ({
                           ease: "easeInOut",
                         }}
                         className={`duration-400 flex w-full items-center justify-between gap-6 overflow-hidden
-    border-b transition-all ease-in-out
-    ${
-      isInitiallyHidden
-        ? "border-transparent p-0 opacity-0"
-        : "py-6 opacity-100 lg:pb-[50px] lg:pt-[50px]"
-    }
-  `}
+                          border-b transition-all ease-in-out
+                          ${
+                            isInitiallyHidden
+                              ? "border-transparent p-0 opacity-0"
+                              : "py-6 opacity-100 lg:pb-[50px] lg:pt-[50px]"
+                          }
+                        `}
                       >
                         <div
-                          className="flex cursor-pointer  flex-col"
+                          className="flex min-w-0 cursor-pointer flex-col"
                           onClick={() => toggle(index)}
                         >
                           <h3
@@ -183,29 +182,22 @@ const FAQ: React.FC<PartnerListProps> = ({
                             </div>
                           </Collapse>
                         </div>
-                        {open === index ? (
-                          <div className="text-5xl text-primary">
-                            <Image
-                              src={arrowactive}
-                              alt="image"
-                              width={25}
-                              height={25}
-                              className="min-h-[35px] min-w-[35px] lg:min-h-[45px] lg:min-w-[45px] "
-                              loading="lazy"
-                            ></Image>
-                          </div>
-                        ) : (
-                          <div className="text-xl">
-                            <Image
-                              src={arrowdown}
-                              alt="image"
-                              height={25}
-                              width={25}
-                              className="min-h-[20px] min-w-[20px]  "
-                              loading="lazy"
-                            ></Image>
-                          </div>
-                        )}
+                        <button
+                          type="button"
+                          className="grid w-[35px] shrink-0 place-items-center focus-visible:outline-offset-[-2px] lg:w-[45px]"
+                          aria-label={item.title}
+                          aria-expanded={open === index}
+                          disabled={isInitiallyHidden}
+                          onClick={() => toggle(index)}
+                        >
+                          <Image
+                            src={open === index ? arrowactive : arrowdown}
+                            alt=""
+                            width={25}
+                            height={25}
+                            className={open === index ? "size-[35px] lg:size-[45px]" : "size-[25px]"}
+                          />
+                        </button>
                       </motion.div>
                     );
                   })}

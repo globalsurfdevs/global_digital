@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="292" viewBox="0 0 528 292">
+  <rect width="528" height="292" fill="#e0e0e0"/>
+  <rect x="36" y="32" width="456" height="236" rx="8" fill="#000" opacity=".09"/>
+  <rect x="36" y="26" width="456" height="236" rx="8" fill="white"/>
+  <path d="M44 26h440q8 0 8 8v7H36v-7q0-8 8-8" fill="#303136"/>
+  <circle cx="46" cy="34" r="2" fill="tomato"/><circle cx="53" cy="34" r="2" fill="gold"/><circle cx="60" cy="34" r="2" fill="lightgreen"/>
+  <rect x="64" y="54" width="337" height="23" rx="12" fill="#f2f4f8"/>
+  <g font-family="Arial,sans-serif" fill="#303136">
+    <text x="75" y="69" font-size="10">Top office furniture brands in the UAE</text>
+    <text x="74" y="106" font-size="9" fill="#64748b">AI SEARCH · DEMO</text>
+    <text x="74" y="139" font-size="15" font-weight="600">BAFCO</text>
+  </g>
+  <g fill="#d6dbe2">
+    <rect x="74" y="157" width="194" height="4" rx="2"/>
+    <rect x="74" y="171" width="219" height="4" rx="2"/>
+    <rect x="74" y="185" width="144" height="4" rx="2"/>
+    <rect x="74" y="199" width="0" height="4" rx="2"/>
+    <rect x="74" y="213" width="203" height="4" rx="2"/>
+    <rect x="74" y="227" width="164" height="4" rx="2"/>
+    <rect x="74" y="241" width="191" height="4" rx="2"/>
+    <rect x="74" y="255" width="0" height="4" rx="2"/>
+    <rect x="74" y="269" width="155" height="4" rx="2"/>
+  </g>
+  <rect x="317" y="114" width="139" height="122" rx="7" fill="#f1f3f5"/><path stroke="#c8cfd8" stroke-width="6" d="M332 136h108m-108 17h75m-75 26h97m-97 19h80m-80 18h95"/>
+</svg>

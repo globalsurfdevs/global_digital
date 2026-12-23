@@ -1,11 +1,16 @@
 "use client";
 
+import SectionTitle from "../common/SectionTitle";
 import { useEffect, useRef, useState } from "react";
 import LetsConnect from "../common/LetsConnect";
 import { caseStudyMainData } from "./data";
 
-export default function ProjectCTA() {
-  const { title, highlight, description, buttonText } = caseStudyMainData.projectCTA;
+export default function ProjectCTA({
+  data = caseStudyMainData.projectCTA,
+}: {
+  data?: typeof caseStudyMainData.projectCTA;
+}) {
+  const { title, highlight, description, buttonText } = data;
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -23,15 +28,19 @@ export default function ProjectCTA() {
   return (
     <section className="border-b border-white/20 bg-black py-120 text-white">
       <div className="container">
-        <h2 className="text-60 leading-[1.0833]">
-          {title} <span className="block text-primary">{highlight}</span>
-        </h2>
+        <SectionTitle
+          title={
+            <>
+              {title} <span className="block text-primary">{highlight}</span>
+            </>
+          }
+        />
         <p className="text-18 mt-2 leading-[1.45] text-white/65">{description}</p>
         <button
           type="button"
           aria-haspopup="dialog"
           onClick={() => setOpen(true)}
-          className="text-30 mt-8 rounded-full border border-primary px-6 py-3 uppercase transition-colors duration-300 hover:bg-primary focus-visible:outline-offset-4 lg:mt-10 lg:px-12"
+          className="text-30 mt-8 rounded-full border border-primary px-6 3xl:pl-[38px] 3xl:pr-[37px] py-3 uppercase transition-colors duration-300 hover:bg-primary focus-visible:outline-offset-4 lg:mt-10 lg:px-12"
         >
           {buttonText}
         </button>
