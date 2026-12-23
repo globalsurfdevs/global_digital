@@ -1,5 +1,6 @@
 "use client";
 
+import ScrollReveal from "../animations/ScrollReveal";
 import SectionTitle from "../common/SectionTitle";
 import { useEffect, useRef, useState } from "react";
 import LetsConnect from "../common/LetsConnect";
@@ -27,7 +28,7 @@ export default function ProjectCTA({
 
   return (
     <section className="border-b border-white/20 bg-black py-120 text-white">
-      <div className="container">
+      <ScrollReveal className="container">
         <SectionTitle
           title={
             <>
@@ -44,7 +45,7 @@ export default function ProjectCTA({
         >
           {buttonText}
         </button>
-      </div>
+      </ScrollReveal>
       <dialog
         ref={dialog}
         aria-label="Let’s connect"

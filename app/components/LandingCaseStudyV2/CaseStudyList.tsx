@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import ScrollReveal from "../animations/ScrollReveal";
+import { motion, useReducedMotion } from "framer-motion";
 import CaseStudyCard from "./CaseStudyCard";
 import { useState } from "react";
 import { caseStudies as data } from "./data";
@@ -8,6 +9,7 @@ import { caseStudies as data } from "./data";
 const industries = [...new Set(data.map(({ industry }) => industry))];
 
 const CaseStudyList = () => {
+  const reduced = useReducedMotion();
   const [industry, setIndustry] = useState("");
   const showAll = !industry || industry === "all";
   const caseStudies = showAll ? data : data.filter((item) => item.industry === industry);
@@ -17,7 +19,7 @@ const CaseStudyList = () => {
       <div className="container mx-auto py-4">
         <div>
           <div className="portfolio pb-[50px] lg:pb-[120px] ">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b pb-[20px] md:pb-[30px] md:mb-[50px]">
+            <ScrollReveal delay={0.1} className="flex flex-wrap items-center justify-between gap-4 border-b pb-30 mb-50">
               <h3 className="text-gray1 text-18 fnt-lexend">Showing {showAll ? "all industries" : industry}</h3>
               <select
                 aria-label="Filter by industry"
@@ -31,7 +33,7 @@ const CaseStudyList = () => {
                   <option key={name} value={name}>{name}</option>
                 ))}
               </select>
-            </div>
+            </ScrollReveal>
 
             {/* Case Study Items */}
             <div className="flex flex-col items-center gap-8 lg:grid lg:grid-cols-2 lg:gap-8 lg:gap-y-12">
@@ -43,7 +45,8 @@ const CaseStudyList = () => {
                   <motion.div
                     key={item.slug}
                     className="w-full"
-                    initial="hidden"
+                    initial={reduced ? false : "hidden"}
+                    animate={reduced ? { opacity: 1, y: 0, transition: { duration: 0 } } : undefined}
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.1 }}
                     variants={{
