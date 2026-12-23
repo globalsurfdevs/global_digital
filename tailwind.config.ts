@@ -119,6 +119,8 @@ const config = {
         },
       },
       fontSize: {
+        20: "var(--text-20)",
+        24: "var(--text-24)",
         font14: "clamp(0.7rem,1.2vw,0.875rem)",
         font16: "clamp(0.7rem, 1.5vw, 1rem)",
         font19: "clamp(15px, 2vw, 19px)",

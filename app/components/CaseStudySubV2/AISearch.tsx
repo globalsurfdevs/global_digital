@@ -1,3 +1,4 @@
+import ScrollReveal from "../animations/ScrollReveal";
 import Image from "next/image";
 import SectionHeading from "./SectionHeading";
 import { caseStudySubData } from "./data";
@@ -9,8 +10,8 @@ export default function AISearch() {
       <div className="container">
         <SectionHeading label={label} title={title} titleClassName="text-trim" />
         <div className="mt-60 grid gap-5 md:grid-cols-3">
-          {items.map(({ query, image }) => (
-            <figure
+          {items.map(({ query, image }, index) => (
+            <ScrollReveal as="figure" delay={index * 0.1}
               key={query}
               className="overflow-hidden rounded-[10px] border border-black/15 transition-colors hover:bg-primary/10"
             >
@@ -23,10 +24,10 @@ export default function AISearch() {
                   className="object-contain"
                 />
               </div>
-              <figcaption className="px-30 pt-40 pb-40 xl:pb-[47px] text-[length:var(--text-23)] leading-tight tracking-[-0.025em] whitespace-pre-line text-trim">
+              <figcaption className="px-30 pt-40 pb-40 xl:pb-[47px] text-24 leading-[1.25] tracking-[-0.025em] whitespace-pre-line text-trim">
                 “{query}”
               </figcaption>
-            </figure>
+            </ScrollReveal>
           ))}
         </div>
       </div>

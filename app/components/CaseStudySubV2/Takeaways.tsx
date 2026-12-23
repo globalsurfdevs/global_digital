@@ -1,3 +1,4 @@
+import ScrollReveal from "../animations/ScrollReveal";
 import SectionHeading from "./SectionHeading";
 import { caseStudySubData } from "./data";
 
@@ -9,7 +10,7 @@ export default function Takeaways() {
         <SectionHeading label={label} title={title} titleClassName="text-trim" />
         <ol className="mt-50 grid gap-8 lg:grid-cols-3 xl:mt-80 xl:gap-80">
           {items.map((item, index) => (
-            <li key={item.title} className="border-l border-black/15 pl-5 xl:pl-40" >
+            <ScrollReveal as="li" delay={index * 0.1} key={item.title} className="border-l border-black/15 pl-5 xl:pl-40" >
               <div className="flex items-center gap-5">
                 <span aria-hidden="true"
                   className="text-28 grid size-14 shrink-0 place-items-center rounded-lg bg-primary/20 text-primary xl:size-20 border border-primary/12"
@@ -23,7 +24,7 @@ export default function Takeaways() {
               <p className="fnt-lexend mt-6 text-[length:var(--text-18-sm)] leading-[1.444] text-gray1">
                 {item.description}
               </p>
-            </li>
+            </ScrollReveal>
           ))}
         </ol>
       </div>

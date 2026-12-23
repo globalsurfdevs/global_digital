@@ -1,3 +1,4 @@
+import ScrollReveal from "../animations/ScrollReveal";
 import SectionLabel from "../common/SectionLabel";
 import SectionTitle from "../common/SectionTitle";
 
@@ -17,7 +18,7 @@ export default function InsightSection({
   return (
     <section className="bg-black py-120">
       <div className="container grid gap-y-6 md:grid-cols-2 xl:grid-cols-[1.2fr_1fr] md:gap-x-40  3xl:grid-cols-[688px_auto] 3xl:gap-[245px]">
-        <div>
+        <ScrollReveal>
           <SectionLabel title={label}  />
           <SectionTitle
             title={
@@ -30,10 +31,10 @@ export default function InsightSection({
             }
             className="mt-60 max-w-[18ch] text-white text-trim"
           />
-        </div>
-        <p className="fnt-lexend self-end text-[length:var(--text-18-sm)] leading-[1.444] text-gray1 mb-[16px]">
+        </ScrollReveal>
+        <ScrollReveal as="p" delay={0.12} className="fnt-lexend self-end text-[length:var(--text-18-sm)] leading-[1.444] text-gray1 mb-[16px]">
           {description}
-        </p>
+        </ScrollReveal>
       </div>
     </section>
   );
