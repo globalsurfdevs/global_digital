@@ -166,11 +166,11 @@ const menuGroups = [
       //   label: "News",
       //   route: "/admin/news",
       // },
-      {
-        icon: <BsPersonVcard />,
-        label: "Portfolio / Case Study",
-        route: "/admin/portfolio",
-      },
+      // {
+      //   icon: <BsPersonVcard />,
+      //   label: "Portfolio / Case Study",
+      //   route: "/admin/portfolio",
+      // },
       {
         icon: <BsPersonVcard />,
         label: "new portfolio",
