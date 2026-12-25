@@ -98,7 +98,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { IoIosClose } from "react-icons/io";
 import { IoChevronDown, IoChevronUp } from "react-icons/io5";
-import { ArrowUpDown, Check, GripVertical, X } from "lucide-react";
+import { ArrowUpDown, Check, GripVertical, Pencil, X } from "lucide-react";
 import { DndContext, closestCorners, type DragEndEvent } from "@dnd-kit/core";
 import {
   SortableContext,
@@ -353,21 +353,26 @@ const IndustryManager = () => {
           ))}
         </button>
         {!reorderMode && (
-          <>
+          <div className="ml-3 flex items-center gap-1 border-l border-slate-300 pl-3 dark:border-slate-600">
             <button
               type="button"
+              title="Rename"
+              aria-label={`Rename ${cat.name}`}
               onClick={() => void handleRename("update_category", cat._id, cat.name)}
-              className="ml-2 text-xs text-slate-600 hover:underline dark:text-slate-300"
+              className="flex size-7 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700"
             >
-              Rename
+              <Pencil className="size-3.5" />
             </button>
             <button
+              type="button"
+              title="Delete"
+              aria-label={`Delete ${cat.name}`}
               onClick={() => handleDeleteCategory(cat._id)}
-              className="ml-3 rounded-lg text-red-500 transition-colors hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-500/10"
+              className="flex size-7 items-center justify-center rounded-lg text-red-500 transition-colors hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-500/10"
             >
               <IoIosClose className="text-2xl" />
             </button>
-          </>
+          </div>
         )}
       </div>
 
@@ -380,19 +385,26 @@ const IndustryManager = () => {
             {cat.subCategories?.map((sub) => (
               <div
                 key={sub._id}
-                className="flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs text-slate-700 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200"
+                className="flex items-stretch overflow-hidden rounded-lg border border-slate-200 bg-white text-xs text-slate-700 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200"
               >
-                <span>{sub.name}</span>
+                <span className="px-3 py-1.5">{sub.name}</span>
                 <button
                   type="button"
+                  title="Rename"
                   aria-label={`Rename ${sub.name}`}
                   onClick={() => void handleRename("update_sub", cat._id, sub.name, sub._id)}
-                  className="text-slate-500 hover:text-slate-800"
+                  className="flex w-7 items-center justify-center border-l border-slate-200 bg-slate-50 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-600"
                 >
-                  Edit
+                  <Pencil className="size-3" />
                 </button>
-                <button onClick={() => handleDeleteSub(cat._id, sub._id)}>
-                  <IoIosClose className="text-base text-red-500" />
+                <button
+                  type="button"
+                  title="Delete"
+                  aria-label={`Delete ${sub.name}`}
+                  onClick={() => handleDeleteSub(cat._id, sub._id)}
+                  className="flex w-7 items-center justify-center border-l border-slate-200 bg-slate-50 text-red-500 transition-colors hover:bg-red-50 hover:text-red-700 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-red-500/10"
+                >
+                  <IoIosClose className="text-lg" />
                 </button>
               </div>
             ))}

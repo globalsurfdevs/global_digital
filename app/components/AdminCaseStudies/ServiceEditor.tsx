@@ -1,0 +1,239 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import type { CaseStudyCompany, CaseStudyService } from "@/app/types/CaseStudyV3";
+import { CASE_STUDY_V3_PATH } from "@/app/const/caseStudyV3";
+import { LoadingState, SectionCard } from "@/app/components/AdminUI";
+import { api, errorText, slugify } from "./api";
+import { ConfirmProvider } from "./confirm";
+import EditorShell from "./EditorShell";
+import { ChoiceField, ItemList, MediaField, PageSection, SlugField, TagsField, TextField, Toggle, useCaseStudyForm } from "./form";
+import { CtaFields, InsightFields, OtherCaseStudiesFields, ResultsSectionFields, SeoFields } from "./sections";
+import TrafficFields from "./TrafficFields";
+
+const newService: Partial<CaseStudyService> = {
+  isPublished: false,
+  hasPage: false,
+  keyResults: { label: "Key results" },
+  challenge: { label: "The challenge" },
+  approach: { label: "What we did", title: "Our approach" },
+  traffic: { label: "Before and after" },
+  aiSearch: { label: "AI search" },
+  results: { label: "Results" },
+  testimonial: { label: "Testimonial", title: "What our clients say" },
+  takeaways: { label: "Takeaways" },
+  otherCaseStudies: { label: "Other case studies", title: "More results from our clients" },
+};
+
+function Editor({ companyId, id }: { companyId: string; id?: string }) {
+  const router = useRouter();
+  const editor = useCaseStudyForm<Partial<CaseStudyService>>(newService);
+  const { data, reset } = editor;
+  const [company, setCompany] = useState<CaseStudyCompany | null>(null);
+
+  useEffect(() => {
+    Promise.all([
+      api<{ company: CaseStudyCompany }>(`?id=${companyId}`),
+      id ? api<{ service: CaseStudyService }>(`/services?id=${id}`) : null,
+    ])
+      .then(([parent, record]) => {
+        if (record) reset(record.service);
+        setCompany(parent.company);
+      })
+      .catch((error) => toast.error(errorText(error)));
+    // Load once per record; `reset` is recreated on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [companyId, id]);
+
+  const save = async () => {
+    try {
+      const years = data.traffic?.years?.filter(Boolean) || [];
+      if (years.some((year, index) => index > 0 && year <= years[index - 1])) {
+        throw new Error("Traffic years must run from oldest to newest.");
+      }
+      if (years.length !== (data.traffic?.years?.findLastIndex(Boolean) ?? -1) + 1) {
+        throw new Error("Fill in the traffic years in order, without gaps.");
+      }
+      const body = {
+        ...data,
+        company: companyId,
+        slug: data.slug || slugify(data.name || ""),
+        traffic: { ...data.traffic, years },
+      };
+      const result = await api<{ message: string; service: CaseStudyService }>(
+        id ? `/services?id=${id}` : "/services",
+        id ? "PUT" : "POST",
+        body,
+      );
+      reset(result.service);
+      toast.success(result.message);
+      if (!id) {
+        router.replace(`/admin/case-studies/${companyId}/services/${result.service._id}`);
+      }
+    } catch (error) {
+      toast.error(errorText(error));
+    }
+  };
+
+  if (!company) return <LoadingState label="Loading service page..." />;
+
+  return (
+    <EditorShell
+      title={id ? `${company.name}: ${data.name || "service"}` : `Add service page for ${company.name}`}
+      description="Service card on the company page and its detail page."
+      backHref="/admin/case-studies"
+      backLabel="Back to list"
+      previewHref={id && data.slug ? `/api/case-studies/preview?path=/${company.slug}/${data.slug}` : undefined}
+      form={editor}
+      onSave={save}
+      tabs={[
+        {
+          key: "basics",
+          label: "Basics",
+          content: (
+            <>
+              <SectionCard title="Visibility">
+                <div className="flex flex-col gap-4 md:flex-row md:gap-10">
+                  <Toggle path="isPublished" label="Visible on website" hint="Shows this service on the company page." />
+                  <Toggle path="hasPage" label="Detail page is ready" hint="When off, the card shows without a link." />
+                </div>
+              </SectionCard>
+              <SectionCard title="Service card">
+                <div className="grid gap-4 md:grid-cols-2">
+                  <TextField path="name" label="Service name" />
+                  <SlugField basePath={`${CASE_STUDY_V3_PATH}/${company.slug}`} saved={Boolean(id)} />
+                  <MediaField path="card.image" label="Card image" />
+                  <TextField path="card.description" label="Card text" rows={3} />
+                </div>
+              </SectionCard>
+            </>
+          ),
+        },
+        {
+          key: "intro",
+          label: "Hero and results",
+          content: (
+            <>
+              <SectionCard title="Hero" description="The logo comes from the company.">
+                <div className="grid gap-4 md:grid-cols-2">
+                  <TextField path="hero.title" label="Page title" rows={3} />
+                  <TextField path="hero.description" label="Description" rows={6} />
+                  <TextField path="hero.markets" label="Markets" />
+                  <TextField path="hero.period" label="Period" />
+                  <TextField path="hero.dataAsOf" label="Data as of" />
+                  <TagsField path="hero.services" label="Services" />
+                </div>
+              </SectionCard>
+              <ResultsSectionFields path="keyResults" name="Key results" />
+            </>
+          ),
+        },
+        {
+          key: "story",
+          label: "Story",
+          content: (
+            <>
+              <InsightFields path="challenge" name="The challenge" />
+              <PageSection path="approach" name="Our approach">
+                <ItemList path="approach.items" item="Step" empty={{ title: "", icon: "", description: "" }}>
+                  {(item) => (
+                    <>
+                      <div className="space-y-4">
+                        <TextField path={`${item}.title`} label="Title" />
+                        <TextField path={`${item}.description`} label="Description" rows={3} />
+                      </div>
+                      <MediaField path={`${item}.icon`} label="Icon" kind="logo" />
+                    </>
+                  )}
+                </ItemList>
+              </PageSection>
+              <InsightFields path="results" name="Results" />
+            </>
+          ),
+        },
+        {
+          key: "data",
+          label: "Traffic and AI search",
+          content: (
+            <>
+              <TrafficFields />
+              <PageSection path="aiSearch" name="AI search answers">
+                <ItemList path="aiSearch.items" item="Answer" empty={{ query: "", image: "" }}>
+                  {(item) => (
+                    <>
+                      <MediaField path={`${item}.image`} label="Screenshot" />
+                      <TextField path={`${item}.query`} label="Search query" rows={2} hint="Quotation marks are added automatically." />
+                    </>
+                  )}
+                </ItemList>
+              </PageSection>
+            </>
+          ),
+        },
+        {
+          key: "closing",
+          label: "Testimonial and FAQ",
+          content: (
+            <>
+              <PageSection path="testimonial" name="Testimonial" description="Appears only when a video is added.">
+                <TextField path="testimonial.description" label="Description" rows={2} />
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="space-y-4">
+                    <ChoiceField
+                      path="testimonial.videoType"
+                      label="Video source"
+                      fallback="upload"
+                      options={[
+                        { value: "upload", label: "Upload" },
+                        { value: "youtube", label: "YouTube" },
+                      ]}
+                    />
+                    {data.testimonial?.videoType === "youtube" ? (
+                      <TextField path="testimonial.youtubeUrl" label="YouTube link" placeholder="https://www.youtube.com/watch?v=..." />
+                    ) : (
+                      <MediaField path="testimonial.video" label="Video file" kind="video" />
+                    )}
+                  </div>
+                  <MediaField path="testimonial.thumbnail" label="Video thumbnail" />
+                </div>
+              </PageSection>
+              <PageSection path="takeaways" name="Takeaways">
+                <ItemList path="takeaways.items" item="Takeaway" empty={{ title: "", description: "" }}>
+                  {(item) => (
+                    <>
+                      <TextField path={`${item}.title`} label="Title" />
+                      <TextField path={`${item}.description`} label="Description" rows={3} />
+                    </>
+                  )}
+                </ItemList>
+              </PageSection>
+              <PageSection path="faq" name="FAQ" heading={false}>
+                <ItemList path="faq.items" item="Question" empty={{ title: "", description: "" }}>
+                  {(item) => (
+                    <>
+                      <TextField path={`${item}.title`} label="Question" />
+                      <TextField path={`${item}.description`} label="Answer" rows={3} />
+                    </>
+                  )}
+                </ItemList>
+              </PageSection>
+              <OtherCaseStudiesFields companyId={companyId} />
+              <CtaFields />
+            </>
+          ),
+        },
+        { key: "seo", label: "SEO", content: <SeoFields /> },
+      ]}
+    />
+  );
+}
+
+export default function ServiceEditor(props: { companyId: string; id?: string }) {
+  return (
+    <ConfirmProvider>
+      <Editor {...props} />
+    </ConfirmProvider>
+  );
+}
