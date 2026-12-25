@@ -177,6 +177,11 @@ const menuGroups = [
         route: "/admin/new-portfolios",
       },
       {
+        icon: <BsPersonVcard />,
+        label: "Case Studies",
+        route: "/admin/case-studies",
+      },
+      {
         icon: <GiNotebook />,
         label: "Blogs",
         route: "/admin/blogs",
