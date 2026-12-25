@@ -40,7 +40,7 @@ export default function HeroSection({ company }: { company: CaseStudyCompany }) 
             <SectionTitle title="Services" variant="small" className="mb-[5px]" />
             {hero?.services?.map((service) => (
               <button key={service} className="border border-primary hover:bg-primary/10 rounded-full text-19 text-black leading-[1.5] py-[9.5px] px-[17px] font-normal hover:border-primary/50 transition-all duration-200">
-                {service}
+                {hero.serviceNames?.find((item) => item.service === service)?.name || service}
               </button>
             ))}
           </div>

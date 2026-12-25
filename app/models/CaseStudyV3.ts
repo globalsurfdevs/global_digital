@@ -40,6 +40,7 @@ const companySchema = new Schema(
       title: String,
       description: String,
       services: [String],
+      serviceNames: list({ service: String, name: { type: String, trim: true } }),
     },
     headlineResults: results,
     servicesSection: section,
