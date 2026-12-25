@@ -10,7 +10,7 @@ import { api, errorText, slugify } from "./api";
 import { ConfirmProvider } from "./confirm";
 import EditorShell from "./EditorShell";
 import { MediaField, PageSection, SlugField, TextField, Toggle, useCaseStudyForm } from "./form";
-import { CardServicesField, CtaFields, IndustryField, OtherCaseStudiesFields, ResultsSectionFields, SeoFields, ServicePillarField } from "./sections";
+import { CardServicesField, CtaFields, DigitalServicesField, IndustryField, OtherCaseStudiesFields, ResultsSectionFields, SeoFields } from "./sections";
 
 const newCompany: Partial<CaseStudyCompany> = {
   isPublished: false,
@@ -98,7 +98,7 @@ function Editor({ id }: { id?: string }) {
                   <TextField path="hero.imageAlt" label="Banner alt text" />
                   <TextField path="hero.title" label="Page title" rows={3} />
                   <TextField path="hero.description" label="Description" rows={5} />
-                  <ServicePillarField />
+                  <DigitalServicesField />
                 </div>
               </SectionCard>
               <ResultsSectionFields path="headlineResults" name="Headline results" />

@@ -78,25 +78,25 @@ export function IndustryField() {
   );
 }
 
-/** Services on the company page, chosen from the site's service pillars. */
-export function ServicePillarField() {
+/** Services on the company page, chosen from the portfolio's digital services and managed there. */
+export function DigitalServicesField() {
   const { get, set } = useFormFields();
-  const [pillars, setPillars] = useState<string[]>([]);
+  const [services, setServices] = useState<string[]>([]);
   const path = "hero.services";
   const selected: string[] = get(path) || [];
 
   useEffect(() => {
-    fetch("/api/service-pillar?limit=100")
+    fetch("/api/categories")
       .then((response) => (response.ok ? response.json() : Promise.reject()))
-      .then(({ data }) => setPillars(data.map(({ name }: { name: string }) => name).filter(Boolean)))
-      .catch(() => toast.error("Could not load service pillars."));
+      .then(({ categories }) => setServices(categories.map(({ name }: { name: string }) => name).filter(Boolean)))
+      .catch(() => toast.error("Could not load digital services."));
   }, []);
 
-  // A selected pillar that was since renamed stays listed so it can be unticked.
-  const options = [...new Set([...pillars, ...selected])];
+  // A selected service that was since renamed stays listed so it can be unticked.
+  const options = [...new Set([...services, ...selected])];
   return (
     <fieldset className="flex flex-col gap-1.5">
-      <legend className="mb-1.5 text-sm font-medium text-slate-700 dark:text-slate-200">Services (service pillars)</legend>
+      <legend className="mb-1.5 text-sm font-medium text-slate-700 dark:text-slate-200">Digital Services</legend>
       <div className="grid gap-2 sm:grid-cols-2">
         {options.map((name) => (
           <label key={name} className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 p-3 text-sm">
@@ -111,7 +111,7 @@ export function ServicePillarField() {
           </label>
         ))}
       </div>
-      <span className="text-xs text-slate-500">Shown under “Services” on the company page.</span>
+      <span className="text-xs text-slate-500">Same list as the portfolio section. Shown under “Services” on the company page.</span>
     </fieldset>
   );
 }
