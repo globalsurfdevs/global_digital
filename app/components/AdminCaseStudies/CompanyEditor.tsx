@@ -9,8 +9,8 @@ import { LoadingState, SectionCard } from "@/app/components/AdminUI";
 import { api, errorText, slugify } from "./api";
 import { ConfirmProvider } from "./confirm";
 import EditorShell from "./EditorShell";
-import { MediaField, PageSection, SlugField, TagsField, TextField, Toggle, useCaseStudyForm } from "./form";
-import { CtaFields, IndustryField, OtherCaseStudiesFields, ResultsSectionFields, SeoFields, ServicePillarField } from "./sections";
+import { MediaField, PageSection, SlugField, TextField, Toggle, useCaseStudyForm } from "./form";
+import { CardServicesField, CtaFields, IndustryField, OtherCaseStudiesFields, ResultsSectionFields, SeoFields, ServicePillarField } from "./sections";
 
 const newCompany: Partial<CaseStudyCompany> = {
   isPublished: false,
@@ -81,7 +81,7 @@ function Editor({ id }: { id?: string }) {
               <SectionCard title="Listing card">
                 <div className="grid gap-4 md:grid-cols-2">
                   <MediaField path="card.image" label="Card image" />
-                  <TagsField path="card.categories" label="Services on the card" />
+                  <CardServicesField />
                 </div>
               </SectionCard>
             </>
