@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Check, Pencil } from "lucide-react";
 import { SectionCard } from "@/app/components/AdminUI";
 import { api, errorText } from "./api";
 import { ItemList, MediaField, PageSection, TagsField, TextField, useFormFields, type OptionGroup } from "./form";
@@ -82,8 +83,22 @@ export function IndustryField() {
 export function DigitalServicesField() {
   const { get, set } = useFormFields();
   const [services, setServices] = useState<string[]>([]);
+  const [editing, setEditing] = useState("");
   const path = "hero.services";
   const selected: string[] = get(path) || [];
+  const customNames: { service: string; name: string }[] = get("hero.serviceNames") || [];
+
+  /** Used on this case study only. An empty name goes back to the shared one. */
+  const rename = (service: string, name: string) => {
+    const others = customNames.filter((item) => item.service !== service);
+    set("hero.serviceNames", name ? [...others, { service, name }] : others);
+  };
+  const toggle = (service: string, checked: boolean) => {
+    set(path, checked ? [...selected, service] : selected.filter((item) => item !== service));
+    if (checked) return;
+    rename(service, "");
+    setEditing("");
+  };
 
   useEffect(() => {
     fetch("/api/categories")
@@ -98,18 +113,56 @@ export function DigitalServicesField() {
     <fieldset className="flex flex-col gap-1.5">
       <legend className="mb-1.5 text-sm font-medium text-slate-700 dark:text-slate-200">Digital Services</legend>
       <div className="grid gap-2 sm:grid-cols-2">
-        {options.map((name) => (
-          <label key={name} className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 p-3 text-sm">
-            <input
-              type="checkbox"
-              checked={selected.includes(name)}
-              onChange={(event) =>
-                set(path, event.target.checked ? [...selected, name] : selected.filter((item) => item !== name))
-              }
-            />
-            {name}
-          </label>
-        ))}
+        {options.map((service) => {
+          const checked = selected.includes(service);
+          const customName = customNames.find((item) => item.service === service)?.name || "";
+          const isEditing = checked && editing === service;
+          return (
+            <div key={service} className="h-fit rounded-lg border border-slate-200 text-sm">
+              <div className="flex items-stretch">
+                <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 p-3">
+                  <input type="checkbox" checked={checked} onChange={(event) => toggle(service, event.target.checked)} />
+                  <span className="min-w-0 break-words">
+                    {service}
+                    {customName && !isEditing && (
+                      <span className="block text-xs text-slate-500">Shown as “{customName}”</span>
+                    )}
+                  </span>
+                </label>
+                {checked && (
+                  <button
+                    type="button"
+                    title={isEditing ? "Done" : "Change name on this page"}
+                    aria-label={isEditing ? `Finish renaming ${service}` : `Change name of ${service} on this page`}
+                    aria-expanded={isEditing}
+                    onClick={() => setEditing(isEditing ? "" : service)}
+                    className="flex w-10 shrink-0 items-center justify-center rounded-r-lg border-l border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                  >
+                    {isEditing ? <Check className="size-4" /> : <Pencil className="size-3.5" />}
+                  </button>
+                )}
+              </div>
+              {isEditing && (
+                <div className="border-t border-slate-200 p-3">
+                  <input
+                    autoFocus
+                    aria-label={`Name of ${service} on this page`}
+                    value={customName}
+                    placeholder={service}
+                    onChange={(event) => rename(service, event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key !== "Enter") return;
+                      event.preventDefault();
+                      setEditing("");
+                    }}
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+                  />
+                  <span className="mt-1.5 block text-xs text-slate-500">Changes the name on this case study only. Leave empty to use the original.</span>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
       <span className="text-xs text-slate-500">Same list as the portfolio section. Shown under “Services” on the company page.</span>
     </fieldset>

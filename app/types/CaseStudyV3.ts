@@ -57,6 +57,8 @@ export type CaseStudyCompany = {
     title?: string;
     description?: string;
     services?: string[];
+    /** Names used on this page only, in place of the shared service name. */
+    serviceNames?: { service: string; name: string }[];
   };
   headlineResults?: ResultsSection;
   servicesSection?: Section;
