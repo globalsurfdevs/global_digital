@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { SectionCard } from "@/app/components/AdminUI";
 import { api, errorText } from "./api";
-import { ItemList, MediaField, PageSection, TextField, useFormFields } from "./form";
+import { ItemList, MediaField, PageSection, TagsField, TextField, useFormFields, type OptionGroup } from "./form";
 import { toast } from "sonner";
 
 const LINE_BREAK_HINT = "Press Enter where you want a line break on the page.";
@@ -113,6 +113,36 @@ export function ServicePillarField() {
       </div>
       <span className="text-xs text-slate-500">Shown under “Services” on the company page.</span>
     </fieldset>
+  );
+}
+
+/** Services on the listing card, chosen from the site's services and grouped by pillar. */
+export function CardServicesField() {
+  const [groups, setGroups] = useState<OptionGroup[]>([]);
+
+  useEffect(() => {
+    fetch("/api/service?limit=100")
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then(({ data }: { data: { name?: string; servicePillar?: { name?: string } | null }[] }) => {
+        const byPillar = new Map<string, string[]>();
+        for (const { name, servicePillar } of data) {
+          if (!name) continue;
+          const pillar = servicePillar?.name || "Other services";
+          byPillar.set(pillar, [...(byPillar.get(pillar) || []), name]);
+        }
+        setGroups([...byPillar].map(([label, options]) => ({ label, options })));
+      })
+      .catch(() => toast.error("Could not load services."));
+  }, []);
+
+  return (
+    <TagsField
+      path="card.categories"
+      label="Services on the card"
+      placeholder="Select a service to add"
+      hint="Same list as the Services section. Shown on the card in this order."
+      groups={groups}
+    />
   );
 }
 

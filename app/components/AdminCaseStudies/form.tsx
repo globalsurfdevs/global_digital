@@ -293,16 +293,30 @@ export function ChoiceField({
   );
 }
 
-export function TagsField({ path, label, hint }: FieldProps) {
+export type OptionGroup = { label: string; options: string[] };
+
+const sameText = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+
+/** List of short labels: typed in, or picked from a select when `groups` is given. */
+export function TagsField({
+  path,
+  label,
+  hint,
+  placeholder,
+  groups,
+}: FieldProps & { placeholder?: string; groups?: OptionGroup[] }) {
   const { get, set } = useFormFields();
   const confirm = useConfirm();
   const id = useId();
   const [text, setText] = useState("");
   const tags: string[] = get(path) || [];
 
+  const isAdded = (tag: string) => tags.some((item) => sameText(item, tag));
+  const addTag = (tag: string) => {
+    if (tag && !isAdded(tag)) set(path, [...tags, tag]);
+  };
   const add = () => {
-    const tag = text.trim();
-    if (tag && !tags.includes(tag)) set(path, [...tags, tag]);
+    addTag(text.trim());
     setText("");
   };
 
@@ -341,24 +355,44 @@ export function TagsField({ path, label, hint }: FieldProps) {
           ))}
         </div>
       )}
-      <div className="flex gap-2">
-        <input
+      {groups ? (
+        <select
           id={id}
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          onBlur={add}
-          onKeyDown={(event) => {
-            if (event.key !== "Enter") return;
-            event.preventDefault();
-            add();
-          }}
-          placeholder="Type and press Enter"
-          className={inputClass}
-        />
-        <AdminButton variant="secondary" onClick={add}>
-          Add
-        </AdminButton>
-      </div>
+          value=""
+          onChange={(event) => addTag(event.target.value)}
+          className={`${inputClass} h-10`}
+        >
+          <option value="">{placeholder}</option>
+          {groups.map((group) => (
+            <optgroup key={group.label} label={group.label}>
+              {group.options.map((option) => (
+                <option key={option} value={option} disabled={isAdded(option)}>
+                  {option}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      ) : (
+        <div className="flex gap-2">
+          <input
+            id={id}
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            onBlur={add}
+            onKeyDown={(event) => {
+              if (event.key !== "Enter") return;
+              event.preventDefault();
+              add();
+            }}
+            placeholder="Type and press Enter"
+            className={inputClass}
+          />
+          <AdminButton variant="secondary" onClick={add}>
+            Add
+          </AdminButton>
+        </div>
+      )}
       <Hint>{hint}</Hint>
     </div>
   );
