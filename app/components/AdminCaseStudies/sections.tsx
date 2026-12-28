@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Check, Pencil } from "lucide-react";
 import { SectionCard } from "@/app/components/AdminUI";
 import { api, errorText } from "./api";
-import { ItemList, MediaField, PageSection, TagsField, TextField, useFormFields, type OptionGroup } from "./form";
+import { ItemList, MediaField, PageSection, TagsField, TextField, useFormFields } from "./form";
 import { toast } from "sonner";
 
 const LINE_BREAK_HINT = "Press Enter where you want a line break on the page.";
@@ -79,10 +79,24 @@ export function IndustryField() {
   );
 }
 
+/** Names of the portfolio's digital services, managed in the portfolio section. */
+function useDigitalServices() {
+  const [services, setServices] = useState<string[]>([]);
+
+  useEffect(() => {
+    fetch("/api/categories")
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then(({ categories }) => setServices(categories.map(({ name }: { name: string }) => name).filter(Boolean)))
+      .catch(() => toast.error("Could not load digital services."));
+  }, []);
+
+  return services;
+}
+
 /** Services on the company page, chosen from the portfolio's digital services and managed there. */
 export function DigitalServicesField() {
   const { get, set } = useFormFields();
-  const [services, setServices] = useState<string[]>([]);
+  const services = useDigitalServices();
   const [editing, setEditing] = useState("");
   const path = "hero.services";
   const selected: string[] = get(path) || [];
@@ -99,13 +113,6 @@ export function DigitalServicesField() {
     rename(service, "");
     setEditing("");
   };
-
-  useEffect(() => {
-    fetch("/api/categories")
-      .then((response) => (response.ok ? response.json() : Promise.reject()))
-      .then(({ categories }) => setServices(categories.map(({ name }: { name: string }) => name).filter(Boolean)))
-      .catch(() => toast.error("Could not load digital services."));
-  }, []);
 
   // A selected service that was since renamed stays listed so it can be unticked.
   const options = [...new Set([...services, ...selected])];
@@ -169,32 +176,17 @@ export function DigitalServicesField() {
   );
 }
 
-/** Services on the listing card, chosen from the site's services and grouped by pillar. */
+/** Services on the listing card, chosen from the portfolio's digital services. */
 export function CardServicesField() {
-  const [groups, setGroups] = useState<OptionGroup[]>([]);
-
-  useEffect(() => {
-    fetch("/api/service?limit=100")
-      .then((response) => (response.ok ? response.json() : Promise.reject()))
-      .then(({ data }: { data: { name?: string; servicePillar?: { name?: string } | null }[] }) => {
-        const byPillar = new Map<string, string[]>();
-        for (const { name, servicePillar } of data) {
-          if (!name) continue;
-          const pillar = servicePillar?.name || "Other services";
-          byPillar.set(pillar, [...(byPillar.get(pillar) || []), name]);
-        }
-        setGroups([...byPillar].map(([label, options]) => ({ label, options })));
-      })
-      .catch(() => toast.error("Could not load services."));
-  }, []);
+  const services = useDigitalServices();
 
   return (
     <TagsField
       path="card.categories"
       label="Services on the card"
       placeholder="Select a service to add"
-      hint="Same list as the Services section. Shown on the card in this order."
-      groups={groups}
+      hint="Same list as Digital Services in the portfolio section. Shown on the card in this order."
+      options={services}
     />
   );
 }
