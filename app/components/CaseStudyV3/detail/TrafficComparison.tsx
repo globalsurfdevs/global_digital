@@ -3,7 +3,15 @@ import SectionHeading from "./SectionHeading";
 import TrafficBar from "./TrafficBar";
 import type { TrafficSection } from "@/app/types/CaseStudyV3";
 
-const colors = ["bg-[#C9CBD5]", "bg-[#414141]", "bg-primary"];
+// Oldest to newest, one for each of MAX_TRAFFIC_YEARS.
+const colors = [
+  "bg-[#D8B9A9]",
+  "bg-[#8FA3BF]",
+  "bg-[#7A7F8E]",
+  "bg-[#C9CBD5]",
+  "bg-[#414141]",
+  "bg-primary",
+];
 
 export default function TrafficComparison({
   label = "",
