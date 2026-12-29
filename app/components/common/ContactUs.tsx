@@ -3,6 +3,25 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import ReCAPTCHA from "react-google-recaptcha";
 import { submitContact } from "@/app/actions/contact";
+import FormSelect from "./FormSelect";
+
+const BUDGETS = [
+  "AED < 5000",
+  "AED 5000 - 10000",
+  "AED 10000 - 20000",
+  "AED 20000 - 30000",
+  "AED 30000 - 40000",
+  "AED 50000 - 100000",
+  "AED > 100000",
+];
+const SERVICES = [
+  "Performance Marketing",
+  "SEO",
+  "Social Media",
+  "Web Design and Development",
+  "Branding and Creatives",
+  "Marketing Intelligence",
+];
 
 const ContactUs = () => {
   const [formData, setFormData] = useState<{
@@ -10,15 +29,10 @@ const ContactUs = () => {
     Email?: string;
     SingleLine?: string;
     SingleLine2?: string;
-    Dropdown?: string;
   }>({});
   const [phoneError, setPhoneError] = useState("");
   const [emailError, setEmailError] = useState("");
   const [nameError, setNameError] = useState("");
-  const [selectedBudget, setSelectedBudget] = useState("Select Your Budget");
-  const [selectedService, setSelectedService] = useState("Service Looking for");
-  // const [isBudgetOpen, setIsBudgetOpen] = useState(false);
-  // const [isServiceOpen, setIsServiceOpen] = useState(false);
   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   const recaptcha = useRef<ReCAPTCHA>(null);
   const [error, setError] = useState("");
@@ -28,7 +42,7 @@ const ContactUs = () => {
 
   const handleChange = (
     e: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+      HTMLInputElement | HTMLTextAreaElement
     >,
   ) => {
     const { name, value } = e.target;
@@ -335,221 +349,20 @@ const ContactUs = () => {
               </div>
               <div className="md:grid md:grid-cols-2 md:gap-5">
                 <div className="mb-[30px]">
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
-                    Budget Range
-                  </label>
-                  <div
-                    className="relative"
-                    onClick={() => setSelectedBudget("first")}
-                    style={{
-                      cursor: "pointer",
-                      color:
-                        selectedBudget === "Select Your Budget"
-                          ? "#0000004d"
-                          : "black",
-                    }}
-                  >
-                    {/* <div className="gry-placeholder mt-3 flex w-full items-center justify-between border-b border-gray-300 bg-dgray px-0 pb-3 focus:border-gray-300 focus:ring-0">
-                    {selectedBudget}
-                    <img src="images/dp-arrow.svg" alt="dropdown arrow" />
-                    <input type="hidden" name="Dropdown2" value={selectedBudget} />
-                  </div> */}
-                    {/* {isBudgetOpen && (
-                    <ul className="absolute z-10 mt-2 w-full rounded-lg border border-gray-300 bg-dgray">
-                      <li
-                        className="cursor-pointer px-2 py-1 text-black hover:bg-gray-200"
-                        onClick={() => {
-                          setSelectedBudget("AED < 5000");
-                          setIsBudgetOpen(false);
-                        }}
-                      >
-                        AED &lt; 5000
-                      </li>
-                      <li
-                        className="cursor-pointer px-2 py-1 text-black hover:bg-gray-200"
-                        onClick={() => {
-                          setSelectedBudget(" AED 5000 - 10000");
-                          setIsBudgetOpen(false);
-                        }}
-                      >
-                        AED 5000 - 10000
-                      </li>
-                      <li
-                        className="cursor-pointer px-2 py-1 text-black hover:bg-gray-200"
-                        onClick={() => {
-                          setSelectedBudget("AED 10000 - 20000");
-                          setIsBudgetOpen(false);
-                        }}
-                      >
-                        AED 10000 - 20000
-                      </li>
-                      <li
-                        className="cursor-pointer px-2 py-1 text-black hover:bg-gray-200"
-                        onClick={() => {
-                          setSelectedBudget(" AED 20000 - 30000");
-                          setIsBudgetOpen(false);
-                        }}
-                      >
-                        AED 20000 - 30000
-                      </li>
-                      <li
-                        className="cursor-pointer px-2 py-1 text-black hover:bg-gray-200"
-                        onClick={() => {
-                          setSelectedBudget("AED 30000 - 40000");
-                          setIsBudgetOpen(false);
-                        }}
-                      >
-                        AED 30000 - 40000
-                      </li>
-                      <li
-                        className="cursor-pointer px-2 py-1 text-black hover:bg-gray-200"
-                        onClick={() => {
-                          setSelectedBudget("AED 50000 - 100000");
-                          setIsBudgetOpen(false);
-                        }}
-                      >
-                        AED 50000 - 100000
-                      </li>
-                      <li
-                        className="cursor-pointer px-2 py-1 text-black hover:bg-gray-200"
-                        onClick={() => {
-                          setSelectedBudget("AED > 100000");
-                          setIsBudgetOpen(false);
-                        }}
-                      >
-                        AED &gt; 100000
-                      </li>
-                    </ul>
-
-                  )} */}
-                    <select
-                      name="Dropdown"
-                      required
-                      defaultValue=""
-                      onChange={handleChange}
-                      className="w-full  border-x-0 border-b border-t-0 border-gray-300 bg-transparent pl-0 pr-3 outline-none focus:border-dgray focus:outline-none focus:ring-1 focus:ring-dgray"
-                    >
-                      <option value="" disabled hidden>Select Your Budget</option>
-                      <option value="AED < 5000">AED &lt; 5000</option>
-                      <option value="AED 5000 - 10000">AED 5000 - 10000</option>
-                      <option value="AED 10000 - 20000">
-                        AED 10000 - 20000
-                      </option>
-                      <option value="AED 20000 - 30000">
-                        AED 20000 - 30000
-                      </option>
-                      <option value="AED 30000 - 40000">
-                        AED 30000 - 40000
-                      </option>
-                      <option value="AED 50000 - 100000">
-                        AED 50000 - 100000
-                      </option>
-                      <option value="AED > 100000">AED &gt; 100000</option>
-                    </select>
-                  </div>
+                  <FormSelect
+                    name="Dropdown"
+                    label="Budget Range"
+                    placeholder="Select Your Budget"
+                    options={BUDGETS}
+                  />
                 </div>
                 <div className="mb-[30px]">
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
-                    Service
-                  </label>
-                  <div
-                    className="relative"
-                    onClick={() => setSelectedService("first")}
-                    style={{
-                      cursor: "pointer",
-                      color:
-                        selectedService === "Service Looking for"
-                          ? "#0000004d"
-                          : "#000",
-                    }}
-                  >
-                    {/* <div className="gry-placeholder mt-3 flex w-full items-center justify-between border-b border-gray-300 bg-dgray px-0 pb-3 focus:border-gray-300 focus:ring-0">
-                    {selectedService}
-                    <img src="images/dp-arrow.svg" alt="dropdown arrow" />
-                    <input type="hidden" name="Dropdown1" value={selectedService} />
-                  </div> */}
-                    {/* {isServiceOpen && (
-                    <ul className="absolute z-10 mt-2 w-full rounded-lg border border-gray-300 bg-dgray">
-                      <li
-                        className="cursor-pointer px-2 py-1 text-black hover:bg-gray-200"
-                        onClick={() => {
-                          setSelectedService("Performance Marketing");
-                          setIsServiceOpen(false);
-                        }}
-                      >
-                        Performance Marketing
-                      </li>
-                      <li
-                        className="cursor-pointer px-2 py-1 text-black hover:bg-gray-200"
-                        onClick={() => {
-                          setSelectedService("SEO");
-                          setIsServiceOpen(false);
-                        }}
-                      >
-                        SEO
-                      </li>
-                      <li
-                        className="cursor-pointer px-2 py-1 text-black hover:bg-gray-200"
-                        onClick={() => {
-                          setSelectedService("Social Media");
-                          setIsServiceOpen(false);
-                        }}
-                      >
-                        Social Media
-                      </li>
-                      <li
-                        className="cursor-pointer px-2 py-1 text-black hover:bg-gray-200"
-                        onClick={() => {
-                          setSelectedService("Web Design and Development");
-                          setIsServiceOpen(false);
-                        }}
-                      >
-                        Web Design and Development
-                      </li>
-                      <li
-                        className="cursor-pointer px-2 py-1 text-black hover:bg-gray-200"
-                        onClick={() => {
-                          setSelectedService("Branding and Creatives");
-                          setIsServiceOpen(false);
-                        }}
-                      >
-                        Branding and Creatives
-                      </li>
-                      <li
-                        className="cursor-pointer px-2 py-1 text-black hover:bg-gray-200"
-                        onClick={() => {
-                          setSelectedService("Marketing Intelligence");
-                          setIsServiceOpen(false);
-                        }}
-                      >
-                        Marketing Intelligence
-                      </li>
-                    </ul>
-                  )} */}
-                    <select
-                      name="Dropdown1"
-                      required
-                      defaultValue=""
-                      onChange={handleChange}
-                      className="w-full border-x-0  border-b border-t-0 border-gray-300 bg-transparent  pl-0 pr-3 focus:border-dgray focus:outline-none focus:ring-1 focus:ring-dgray"
-                    >
-                      <option value="" disabled hidden>Service Looking for</option>
-                      <option value="Performance Marketing">
-                        Performance Marketing
-                      </option>
-                      <option value="SEO">SEO</option>
-                      <option value="Social Media">Social Media</option>
-                      <option value="Web Design and Development">
-                        Web Design and Development
-                      </option>
-                      <option value="Branding and Creatives">
-                        Branding and Creatives
-                      </option>
-                      <option value="Marketing Intelligence">
-                        Marketing Intelligence
-                      </option>
-                    </select>
-                  </div>
+                  <FormSelect
+                    name="Dropdown1"
+                    label="Service"
+                    placeholder="Service Looking for"
+                    options={SERVICES}
+                  />
                 </div>
               </div>
 
