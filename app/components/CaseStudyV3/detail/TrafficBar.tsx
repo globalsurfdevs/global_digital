@@ -6,9 +6,11 @@ type Props = {
   color: string;
   fraction: number | null;
   delay: number;
+  /** Length of the longest value label, so every bar leaves room for it. */
+  labelLength: number;
 };
 
-export default function TrafficBar({ color, fraction, delay }: Props) {
+export default function TrafficBar({ color, fraction, delay, labelLength }: Props) {
   const reduced = useReducedMotion();
 
   return (
@@ -16,7 +18,7 @@ export default function TrafficBar({ color, fraction, delay }: Props) {
       aria-hidden="true"
       className={`h-3.5 shrink-0 origin-left rounded-full ${color}`}
       style={{
-        width: fraction === null ? 1 : `calc((100% - 4.5em) * ${fraction})`,
+        width: fraction === null ? 1 : `calc((100% - 14.36px - ${labelLength * 0.72}em) * ${fraction})`,
       }}
       variants={{
         hidden: { scaleX: 0 },

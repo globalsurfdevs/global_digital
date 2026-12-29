@@ -35,7 +35,7 @@ export const CtaFields = () => (
       <TextField path="cta.title" label="Heading" />
       <TextField path="cta.highlight" label="Highlighted line" />
       <TextField path="cta.description" label="Description" rows={3} />
-      <TextField path="cta.buttonText" label="Button text" hint="Opens the contact form." />
+      <TextField path="cta.buttonText" label="Button text" hint="Links to the Contact us page." />
     </div>
   </PageSection>
 );
