@@ -13,6 +13,8 @@ const colors = [
   "bg-primary",
 ];
 
+const formatValue = (value: number) => `${value.toFixed(1)}k`;
+
 export default function TrafficComparison({
   label = "",
   title = "",
@@ -30,6 +32,7 @@ export default function TrafficComparison({
     0,
     ...channels.flatMap(({ values = [] }) => values.map((value) => value ?? 0)),
   );
+  const labelLength = formatValue(largest).length;
   return (
     <section className="py-120">
       <div className="container">
@@ -84,6 +87,7 @@ export default function TrafficComparison({
                         <dd className="flex min-w-0 flex-1 items-center gap-[14.36px] ">
                           <TrafficBar
                             color={yearColors[i]}
+                            labelLength={labelLength}
                             fraction={value === null || max === 0 ? null : value / max}
                             delay={(index % 3) * 0.1 + i * 0.08 + 0.15}
                           />
@@ -91,7 +95,7 @@ export default function TrafficComparison({
                             {value === null ? (
                               <span className="sr-only">No data</span>
                             ) : (
-                              `${value.toFixed(1)}k`
+                              formatValue(value)
                             )}
                           </span>
                         </dd>

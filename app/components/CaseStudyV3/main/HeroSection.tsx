@@ -38,11 +38,13 @@ export default function HeroSection({ company }: { company: CaseStudyCompany }) 
         <ScrollReveal delay={0.1} className="pt-8 flex w-full">
           <div>
             <SectionTitle title="Services" variant="small" className="mb-[5px]" />
-            {hero?.services?.map((service) => (
-              <button key={service} className="border border-primary hover:bg-primary/10 rounded-full text-19 text-black leading-[1.5] py-[9.5px] px-[17px] font-normal hover:border-primary/50 transition-all duration-200">
-                {hero.serviceNames?.find((item) => item.service === service)?.name || service}
-              </button>
-            ))}
+            <div className="flex max-w-md flex-wrap gap-2">
+              {hero?.services?.map((service) => (
+                <button key={service} className="border border-primary hover:bg-primary/10 rounded-full text-19 text-black leading-[1.5] py-[9.5px] px-[17px] font-medium hover:border-primary/50 transition-all duration-200">
+                  {hero.serviceNames?.find((item) => item.service === service)?.name || service}
+                </button>
+              ))}
+            </div>
           </div>
           <div className="ml-auto w-fit">
             <h3 className="text-19 mb-[5px] font-medium text-[#9CA3AF] leading-[1.5]">Industry</h3>
