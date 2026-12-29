@@ -176,16 +176,29 @@ export function DigitalServicesField() {
   );
 }
 
-/** Services on the listing card, chosen from the services in the website's menu bar. */
+type MenuServices = {
+  data: { name: string; services: { name: string; subServices: string[] }[] }[];
+  otherSubServices: string[];
+};
+
+/** Services on the listing card, chosen from the website's menu services and their sub-services. */
 export function CardServicesField() {
   const [groups, setGroups] = useState<OptionGroup[]>([]);
 
   useEffect(() => {
     fetch("/api/navigation-services")
       .then((response) => (response.ok ? response.json() : Promise.reject()))
-      .then(({ data }: { data: { name: string; services: string[] }[] }) =>
-        setGroups(data.map(({ name, services }) => ({ label: name, options: services }))),
-      )
+      .then(({ data, otherSubServices }: MenuServices) => {
+        const menu: OptionGroup[] = data.map(({ name, services }) => ({
+          label: name,
+          options: services.flatMap((service) => [
+            { value: service.name },
+            ...service.subServices.map((value) => ({ value, nested: true })),
+          ]),
+        }));
+        const other = { label: "Other sub-services", options: otherSubServices.map((value) => ({ value })) };
+        setGroups(other.options.length ? [...menu, other] : menu);
+      })
       .catch(() => toast.error("Could not load services."));
   }, []);
 
@@ -194,7 +207,7 @@ export function CardServicesField() {
       path="card.categories"
       label="Services on the card"
       placeholder="Select a service to add"
-      hint="Same list as the Services menu on the website. Shown on the card in this order."
+      hint="Services from the website menu, with their sub-services below them. Shown on the card in this order."
       groups={groups}
     />
   );

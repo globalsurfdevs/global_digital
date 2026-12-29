@@ -293,7 +293,7 @@ export function ChoiceField({
   );
 }
 
-export type OptionGroup = { label: string; options: string[] };
+export type OptionGroup = { label: string; options: { value: string; nested?: boolean }[] };
 
 const sameText = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
@@ -365,9 +365,9 @@ export function TagsField({
           <option value="">{placeholder}</option>
           {groups.map((group) => (
             <optgroup key={group.label} label={group.label}>
-              {group.options.map((option) => (
-                <option key={option} value={option} disabled={isAdded(option)}>
-                  {option}
+              {group.options.map(({ value, nested }) => (
+                <option key={value} value={value} disabled={isAdded(value)}>
+                  {nested ? `\u00a0\u00a0\u00a0– ${value}` : value}
                 </option>
               ))}
             </optgroup>
