@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Check, Pencil } from "lucide-react";
 import { SectionCard } from "@/app/components/AdminUI";
 import { api, errorText } from "./api";
-import { ItemList, MediaField, PageSection, TagsField, TextField, useFormFields } from "./form";
+import { ItemList, MediaField, PageSection, TagsField, TextField, useFormFields, type OptionGroup } from "./form";
 import { toast } from "sonner";
 
 const LINE_BREAK_HINT = "Press Enter where you want a line break on the page.";
@@ -176,17 +176,26 @@ export function DigitalServicesField() {
   );
 }
 
-/** Services on the listing card, chosen from the portfolio's digital services. */
+/** Services on the listing card, chosen from the services in the website's menu bar. */
 export function CardServicesField() {
-  const services = useDigitalServices();
+  const [groups, setGroups] = useState<OptionGroup[]>([]);
+
+  useEffect(() => {
+    fetch("/api/navigation-services")
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then(({ data }: { data: { name: string; services: string[] }[] }) =>
+        setGroups(data.map(({ name, services }) => ({ label: name, options: services }))),
+      )
+      .catch(() => toast.error("Could not load services."));
+  }, []);
 
   return (
     <TagsField
       path="card.categories"
       label="Services on the card"
       placeholder="Select a service to add"
-      hint="Same list as Digital Services in the portfolio section. Shown on the card in this order."
-      options={services}
+      hint="Same list as the Services menu on the website. Shown on the card in this order."
+      groups={groups}
     />
   );
 }

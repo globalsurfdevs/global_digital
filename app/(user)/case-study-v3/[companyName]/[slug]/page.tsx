@@ -68,7 +68,7 @@ export default async function Page({ params }: Props) {
       {show(traffic, traffic?.channels) && <TrafficComparison {...traffic} />}
       {show(aiSearch, aiSearch?.items) && <AISearch {...aiSearch} />}
       {show(results, results?.title) && <InsightSection {...results} />}
-      {show(testimonial, video) && <Testimonial {...testimonial} />}
+      {show(testimonial, video || testimonial?.description?.trim()) && <Testimonial {...testimonial} />}
       {show(takeaways, takeaways?.items) && <Takeaways {...takeaways} />}
       {show(faq, faqItems) && (
         <FAQ data={faqItems} defActive="1" fullSpace page="service" />
