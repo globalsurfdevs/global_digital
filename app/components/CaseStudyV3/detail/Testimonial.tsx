@@ -5,11 +5,28 @@ import type { CaseStudyService } from "@/app/types/CaseStudyV3";
 
 export default function Testimonial({ label = "", title = "", description, videoType, video: upload, youtubeUrl, thumbnail }: NonNullable<CaseStudyService["testimonial"]>) {
   const video = videoType === "youtube" ? youtubeUrl : upload;
+
+  // Without a video, the quote itself takes the main space.
+  if (!video) {
+    return (
+      <section className="py-120">
+        <div className="container grid gap-y-8 lg:grid-cols-[1fr_1.6fr] lg:gap-x-[6%]">
+          <SectionHeading label={label} title={title} titleClassName="text-trim" />
+          <ScrollReveal delay={0.12} className="border-l-2 border-primary pl-5 md:pl-30 lg:self-end">
+            <blockquote className="text-40 whitespace-pre-line leading-[1.35] tracking-[-0.025em] text-black">
+              {description}
+            </blockquote>
+          </ScrollReveal>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="py-120">
       <div className="container grid items-center gap-8 lg:grid-cols-[1.6fr_1fr] 2xl:grid-cols-[933px_auto] xl:gap-[6%] 2xl:gap-[100px]">
         <ScrollReveal className="relative aspect-[933/538] w-full max-w-[933px] overflow-hidden rounded-[10px] bg-[#601a14]">
-          {video && <CaseStudyVideo video={video} title={title} thumbnail={thumbnail} />}
+          <CaseStudyVideo video={video} title={title} thumbnail={thumbnail} />
         </ScrollReveal>
         <div className="max-w-[460px]">
           <SectionHeading label={label} title={title} titleClassName="text-trim" />

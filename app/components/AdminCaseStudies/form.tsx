@@ -293,16 +293,18 @@ export function ChoiceField({
   );
 }
 
+export type OptionGroup = { label: string; options: string[] };
+
 const sameText = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
-/** List of short labels: typed in, or picked from a select when `options` is given. */
+/** List of short labels: typed in, or picked from a select when `groups` is given. */
 export function TagsField({
   path,
   label,
   hint,
   placeholder,
-  options,
-}: FieldProps & { placeholder?: string; options?: string[] }) {
+  groups,
+}: FieldProps & { placeholder?: string; groups?: OptionGroup[] }) {
   const { get, set } = useFormFields();
   const confirm = useConfirm();
   const id = useId();
@@ -353,7 +355,7 @@ export function TagsField({
           ))}
         </div>
       )}
-      {options ? (
+      {groups ? (
         <select
           id={id}
           value=""
@@ -361,10 +363,14 @@ export function TagsField({
           className={`${inputClass} h-10`}
         >
           <option value="">{placeholder}</option>
-          {options.map((option) => (
-            <option key={option} value={option} disabled={isAdded(option)}>
-              {option}
-            </option>
+          {groups.map((group) => (
+            <optgroup key={group.label} label={group.label}>
+              {group.options.map((option) => (
+                <option key={option} value={option} disabled={isAdded(option)}>
+                  {option}
+                </option>
+              ))}
+            </optgroup>
           ))}
         </select>
       ) : (

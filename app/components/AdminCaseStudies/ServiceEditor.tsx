@@ -177,8 +177,8 @@ function Editor({ companyId, id }: { companyId: string; id?: string }) {
           label: "Testimonial and FAQ",
           content: (
             <>
-              <PageSection path="testimonial" name="Testimonial" description="Appears only when a video is added.">
-                <TextField path="testimonial.description" label="Description" rows={2} />
+              <PageSection path="testimonial" name="Testimonial" description="Appears when a video or a description is added.">
+                <TextField path="testimonial.description" label="Description" rows={2} hint="Without a video, this is shown as a large quote." />
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="space-y-4">
                     <ChoiceField

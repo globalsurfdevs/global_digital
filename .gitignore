@@ -50,3 +50,6 @@ record.md
 
 
 AGENTS.md
+
+# Local-only chart design preview
+/app/(user)/trend-preview/

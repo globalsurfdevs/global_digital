@@ -19,11 +19,11 @@ export default function HeroSection({ company }: { company: CaseStudyCompany }) 
           />
         </ScrollReveal>
       )}
-      <div className="container mx-auto pt-10 lg:pt-[80px]">
-        <ScrollReveal className="flex flex-col gap-8 border-b border-black/10 pb-[40px] lg:flex-row lg:justify-between items-end">
+      <div className="container mx-auto max-md:pt-6 md:pt-10 lg:pt-[80px]">
+        <ScrollReveal className="flex flex-col items-start gap-5 border-b border-black/10 pb-6 md:gap-8 md:pb-[40px] lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-6xl">
             <h1 className="title-70">{hero?.title}</h1>
-            <p className="text-19 mt-6 text-gray1 fnt-lexend max-w-[68ch]">{hero?.description}</p>
+            <p className="text-19 mt-3 text-gray1 md:mt-6 fnt-lexend max-w-[68ch]">{hero?.description}</p>
           </div>
           {logo && (
             <Image
@@ -31,24 +31,24 @@ export default function HeroSection({ company }: { company: CaseStudyCompany }) 
               alt={name}
               width={172}
               height={47}
-              className="h-auto shrink-0"
+              className="h-auto w-[130px] shrink-0 md:w-[172px]"
             />
           )}
         </ScrollReveal>
-        <ScrollReveal delay={0.1} className="pt-8 flex w-full">
+        <ScrollReveal delay={0.1} className="flex w-full flex-col gap-5 pt-5 md:flex-row md:pt-8">
           <div>
             <SectionTitle title="Services" variant="small" className="mb-[5px]" />
             <div className="flex max-w-md flex-wrap gap-2">
               {hero?.services?.map((service) => (
-                <button key={service} className="border border-primary hover:bg-primary/10 rounded-full text-19 text-black leading-[1.5] py-[9.5px] px-[17px] font-medium hover:border-primary/50 transition-all duration-200">
+                <button key={service} className="border border-primary hover:bg-primary/10 rounded-full text-19 text-black leading-[1.5] py-1.5 px-3.5 md:py-[9.5px] md:px-[17px] font-medium hover:border-primary/50 transition-all duration-200">
                   {hero.serviceNames?.find((item) => item.service === service)?.name || service}
                 </button>
               ))}
             </div>
           </div>
-          <div className="ml-auto w-fit">
+          <div className="w-fit md:ml-auto">
             <h3 className="text-19 mb-[5px] font-medium text-[#9CA3AF] leading-[1.5]">Industry</h3>
-            <p className="text-19 mb-[5px] font-medium uppercase">{industry}</p>
+            <p className="text-19 font-medium uppercase md:mb-[5px]">{industry}</p>
           </div>
         </ScrollReveal>
       </div>
