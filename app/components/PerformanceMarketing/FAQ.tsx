@@ -96,8 +96,11 @@ const FAQ: React.FC<PartnerListProps> = ({
 
   return (
     <div className={` ${bgcolor ? `bg-[${bgcolor}]` : "bg-white"}`}>
-      <div className="container mx-auto py-4">
+      <div className="container mx-auto bg-inherit py-4">
+        {/* Keep bg-inherit: without a painted background the last border is the edge of the
+            sliding layer, and the browser leaves faint copies of it below the list. */}
         <motion.div
+          className="bg-inherit"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }} // Trigger animation once when 50% visible
