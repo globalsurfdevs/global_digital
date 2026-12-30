@@ -4,9 +4,14 @@ import Image from "next/image";
 import SectionHeading from "./SectionHeading";
 import type { CaseStudyService } from "@/app/types/CaseStudyV3";
 
-export default function AISearch({ label = "", title = "", items = [] }: NonNullable<CaseStudyService["aiSearch"]>) {
+type Props = NonNullable<CaseStudyService["aiSearch"]> & {
+  /** Set when the section above does not already leave a white gap. */
+  spaceAbove?: boolean;
+};
+
+export default function AISearch({ label = "", title = "", items = [], spaceAbove = false }: Props) {
   return (
-    <section className="pb-120">
+    <section className={spaceAbove ? "py-120" : "pb-120"}>
       <div className="container">
         <SectionHeading label={label} title={title} titleClassName="text-trim" />
         <div className="mt-60 grid gap-5 md:grid-cols-3">
