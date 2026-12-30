@@ -10,6 +10,7 @@ import type {
   CaseStudyListing,
   CaseStudyService,
 } from "@/app/types/CaseStudyV3";
+import { getCategories } from "@/app/lib/services/categories.service";
 import { getIndustries } from "@/app/lib/services/industries.service";
 import connectDB from "@/lib/mongodb";
 import { unstable_cache } from "next/cache";
@@ -50,14 +51,19 @@ async function loadCompany(slug: string, preview: boolean) {
   const record = await Company.findOne({ slug, ...shown(preview) }).lean();
   if (!record) return null;
   const company = plain<CaseStudyCompany>(record);
-  const [services, others] = await Promise.all([
+  const [services, others, digitalServices] = await Promise.all([
     Service.find({ company: company._id, ...shown(preview) })
       .sort(SORT)
       .select("name slug hasPage card")
       .lean(),
     findCards(company.otherCaseStudies?.items),
+    getCategories() as Promise<{ name: string; link?: string }[]>,
   ]);
-  return { company, services: plain<CaseStudyService[]>(services), others };
+  // Links of the visible digital services, managed in the portfolio section.
+  const serviceLinks: Record<string, string> = Object.fromEntries(
+    digitalServices.flatMap(({ name, link }) => (link?.trim() ? [[name, link.trim()]] : [])),
+  );
+  return { company, services: plain<CaseStudyService[]>(services), others, serviceLinks };
 }
 
 async function loadService(companySlug: string, slug: string, preview: boolean) {

@@ -1,3 +1,4 @@
+import RichText, { plainText } from "@/app/components/common/RichText";
 import ScrollReveal from "../../animations/ScrollReveal";
 import Image from "next/image";
 import SectionHeading from "./SectionHeading";
@@ -17,14 +18,14 @@ export default function AISearch({ label = "", title = "", items = [] }: NonNull
               <div className="relative aspect-[789/438] overflow-hidden rounded-[10px] bg-[#dfdfdf]">
                 {image && <Image
                   src={image}
-                  alt={`AI answer for “${query}”`}
+                  alt={`AI answer for “${plainText(query)}”`}
                   fill
                   sizes="(min-width: 768px) 30vw, 95vw"
                   className="object-contain"
                 />}
               </div>
               <figcaption className="px-30 pt-40 pb-40 xl:pb-[47px] text-24 leading-[1.25] tracking-[-0.025em] whitespace-pre-line text-trim">
-                “{query}”
+                “<RichText text={query} />”
               </figcaption>
             </ScrollReveal>
           ))}

@@ -1,3 +1,4 @@
+import RichText, { plainText } from "@/app/components/common/RichText";
 import Link from "next/link";
 import ScrollReveal from "../../animations/ScrollReveal";
 import SectionTitle from "../../common/SectionTitle";
@@ -15,16 +16,16 @@ export default function ProjectCTA({
         <SectionTitle
           title={
             <>
-              {title} <span className="block text-primary">{highlight}</span>
+              <RichText text={title} /> <span className="block text-primary"><RichText text={highlight} /></span>
             </>
           }
         />
-        <p className="text-18 mt-2 leading-[1.45] text-white/65">{description}</p>
+        <p className="text-18 mt-2 leading-[1.45] text-white/65"><RichText text={description} /></p>
         <Link
           href="/contact-us"
           className="text-30 inline-block mt-8 rounded-full border border-primary px-6 3xl:pl-[38px] 3xl:pr-[37px] py-3 uppercase transition-colors duration-300 hover:bg-primary focus-visible:outline-offset-4 lg:mt-10 lg:px-12"
         >
-          {buttonText}
+          {plainText(buttonText)}
         </Link>
       </ScrollReveal>
     </section>

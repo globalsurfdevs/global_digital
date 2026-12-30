@@ -1,3 +1,4 @@
+import RichText from "@/app/components/common/RichText";
 import ScrollReveal from "../../animations/ScrollReveal";
 import SectionHeading from "./SectionHeading";
 import type { CaseStudyService } from "@/app/types/CaseStudyV3";
@@ -12,10 +13,10 @@ export default function KeyResults({ label = "", title = "", items = [] }: NonNu
           {items.map(({ number, text }, index) => (
             <ScrollReveal delay={(index % 3) * 0.1} key={index} className="row-span-2 grid grid-rows-subgrid gap-y-3 border-b border-black/20 pb-4 md:gap-y-5 md:pb-5">
               <h3 className="text-60 leading-[1.083333333333333] tracking-[-0.025em] text-primary text-trim">
-                {number}
+                <RichText text={number} />
               </h3>
               <p className="text-18 fnt-lexend whitespace-pre-line uppercase leading-[1.444444444444444] text-black lg:min-h-[95px]">
-                {text}
+                <RichText text={text} />
               </p>
             </ScrollReveal>
           ))}

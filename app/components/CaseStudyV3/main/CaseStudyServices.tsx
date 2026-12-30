@@ -1,3 +1,4 @@
+import RichText, { plainText } from "@/app/components/common/RichText";
 import ScrollReveal from "../../animations/ScrollReveal";
 import SectionTitle from "../../common/SectionTitle";
 import SectionLabel from "../../common/SectionLabel";
@@ -19,8 +20,8 @@ const CaseStudyServices = ({ company, services, divider }: Props) => {
     <section className={`pt-120 relative ${divider ? "mb-120" : ""}`}>
       <div className="container  relative">
         <ScrollReveal>
-          <SectionLabel title={label} className="mb-60 gap-4" />
-          <SectionTitle title={title} className="mb-60 text-trim" />
+          <SectionLabel title={<RichText text={label} />} className="mb-60 gap-4" />
+          <SectionTitle title={<RichText text={title} />} className="mb-60 text-trim" />
         </ScrollReveal>
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-[30px] pb-120">
           {
@@ -39,7 +40,10 @@ const CaseStudyServices = ({ company, services, divider }: Props) => {
                         className="ml-auto h-auto w-[15px] xl:w-auto motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:translate-x-1.5 motion-safe:group-hover:-translate-y-1.5 motion-safe:group-focus-visible:translate-x-1.5 motion-safe:group-focus-visible:-translate-y-1.5"
                       />}
                    </div>
-                    <h3 className="text-30 leading-[1.333333333333333] tracking-[-0.025em]">{item.card?.description}</h3>
+                    <h3 className="text-30 leading-[1.333333333333333] tracking-[-0.025em]">
+                      {/* A card with a page is itself a link, and links cannot be nested. */}
+                      {item.hasPage ? plainText(item.card?.description) : <RichText text={item.card?.description} />}
+                    </h3>
                   </div>
                 </CardShell>
               </ScrollReveal>

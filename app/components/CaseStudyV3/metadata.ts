@@ -1,3 +1,4 @@
+import { plainText } from "@/app/components/common/RichText";
 import type { Metadata } from "next";
 import type { CaseStudySeo } from "@/app/types/CaseStudyV3";
 
@@ -8,8 +9,8 @@ export function caseStudyMetadata(
   seo: CaseStudySeo = {},
   fallback: Fallback = {},
 ): Metadata {
-  const title = seo.metaTitle || fallback.title;
-  const description = seo.metaDescription || fallback.description;
+  const title = seo.metaTitle || plainText(fallback.title);
+  const description = seo.metaDescription || plainText(fallback.description);
   const image = seo.ogImage || fallback.image;
   const twitterImage = seo.twitterImage || image;
   return {

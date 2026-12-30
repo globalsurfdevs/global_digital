@@ -1,3 +1,4 @@
+import RichText from "@/app/components/common/RichText";
 import ScrollReveal from "../../animations/ScrollReveal";
 import SectionHeading from "./SectionHeading";
 import type { CaseStudyService } from "@/app/types/CaseStudyV3";
@@ -17,11 +18,11 @@ export default function Takeaways({ label = "", title = "", items = [] }: NonNul
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="text-28 leading-tight tracking-[-0.025em]">
-                  {item.title}
+                  <RichText text={item.title} />
                 </h3>
               </div>
               <p className="fnt-lexend mt-6 text-[length:var(--text-18-sm)] leading-[1.444] text-gray1">
-                {item.description}
+                <RichText text={item.description} />
               </p>
             </ScrollReveal>
           ))}

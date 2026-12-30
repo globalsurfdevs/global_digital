@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 
 type SectionLabelProps = {
-  title: string;
+  title: ReactNode;
   className?: string;
 };
 

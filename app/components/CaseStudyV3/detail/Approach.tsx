@@ -1,3 +1,4 @@
+import RichText from "@/app/components/common/RichText";
 import ScrollReveal from "../../animations/ScrollReveal";
 import Image from "next/image";
 import type { CaseStudyService } from "@/app/types/CaseStudyV3";
@@ -14,9 +15,9 @@ export default function Approach({ label = "", title = "", items = [] }: NonNull
               {item.icon && <div className="mb-40 flex size-14 items-center justify-center rounded-lg border border-primary/10 bg-primary/5 text-primary xl:size-20">
                 <Image src={item.icon} alt="" width={50} height={50} className="size-9 object-contain xl:size-[50px]" />
               </div>}
-              <h3 className="text-28 tracking-[-0.025em] text-trim leading-[1.214285714285714]">{item.title}</h3>
+              <h3 className="text-28 tracking-[-0.025em] text-trim leading-[1.214285714285714]"><RichText text={item.title} /></h3>
               <p className="fnt-lexend mt-4 whitespace-pre-line xl:mt-[24px] text-[length:var(--text-18-sm)] leading-[1.444] text-gray1">
-                {item.description}
+                <RichText text={item.description} />
               </p>
             </ScrollReveal>
           ))}

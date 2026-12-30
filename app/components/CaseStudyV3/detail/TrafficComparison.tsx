@@ -1,3 +1,4 @@
+import RichText from "@/app/components/common/RichText";
 import ScrollReveal from "../../animations/ScrollReveal";
 import SectionHeading from "./SectionHeading";
 import TrafficBar from "./TrafficBar";
@@ -40,9 +41,9 @@ export default function TrafficComparison({
           <div>
             <SectionHeading label={label} title={title} titleClassName="text-trim" />
             <ScrollReveal delay={0.08} className="mt-30 flex flex-wrap items-center gap-3 md:gap-5 ">
-              <h3 className="text-28 leading-[1.214285714285714] tracking-[-0.025em]">{subtitle}</h3>
+              <h3 className="text-28 leading-[1.214285714285714] tracking-[-0.025em]"><RichText text={subtitle} /></h3>
               {periodText && <p className="text-18 uppercase md:border-l md:border-black/20 md:pl-5 leading-[1.444444444444444] py-[10px] fnt-lexend font-light">
-                {periodText}
+                <RichText text={periodText} />
               </p>}
             </ScrollReveal>
           </div>
@@ -50,7 +51,7 @@ export default function TrafficComparison({
             {years.map((year, i) => (
               <li key={year} className="flex items-center gap-3 xl:gap-[19px]">
                 <span className={`size-4 rounded-full ${yearColors[i]}`} />
-                <span className="text-18 leading-[1.277777777777778] text-[#1F2433] font-normal">{periodShort} {year}</span>
+                <span className="text-18 leading-[1.277777777777778] text-[#1F2433] font-normal"><RichText text={periodShort} /> {year}</span>
               </li>
             ))}
           </ScrollReveal>
@@ -66,10 +67,10 @@ export default function TrafficComparison({
                 <div className="flex items-center justify-between gap-2 border-b border-black/20 pb-4 md:pb-5 xl:pb-[25px]">
                   <div>
                     <h3 className="text-40 leading-[1.275] group-hover:text-primary">
-                      {name}
+                      <RichText text={name} />
                     </h3>
                     <p className="text-18 leading-[1.277777777777778] mt-[15px] uppercase text-gray1">
-                      {periodLong}
+                      <RichText text={periodLong} />
                     </p>
                   </div>
                   {showNewBadge && (

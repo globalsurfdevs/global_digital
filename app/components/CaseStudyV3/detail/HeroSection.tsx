@@ -1,3 +1,4 @@
+import RichText from "@/app/components/common/RichText";
 import ScrollReveal from "../../animations/ScrollReveal";
 import SectionTitle from "../../common/SectionTitle";
 import Image from "next/image";
@@ -18,8 +19,8 @@ export default function HeroSection({ company, service }: { company: CaseStudyCo
       <div className="container mx-auto">
         <ScrollReveal className="flex flex-col gap-8 border-b border-black/10 pb-60 lg:flex-row lg:justify-between items-end">
           <div className="">
-            <h1 className="title-70 leading-[1.142857142857143] tracking-[-0.025em] max-w-[30ch]">{title}</h1>
-            <p className="text-18 leading-[1.444444444444444] mt-40 text-gray1 fnt-lexend max-w-[85ch]">{description}</p>
+            <h1 className="title-70 leading-[1.142857142857143] tracking-[-0.025em] max-w-[30ch]"><RichText text={title} /></h1>
+            <p className="text-18 leading-[1.444444444444444] mt-40 text-gray1 fnt-lexend max-w-[85ch]"><RichText text={description} /></p>
           </div>
           {logo && <Image src={logo} alt={name} width={172} height={47} className="h-auto shrink-0 mb-[19px] mr-[13.45px]" />}
         </ScrollReveal>
@@ -28,7 +29,7 @@ export default function HeroSection({ company, service }: { company: CaseStudyCo
             {facts.map(([label, value]) => (
               <div key={label} className="w-fit">
                 <h3 className="text-16 mb-[5px] font-medium text-gray1 leading-[1.5]">{label}</h3>
-                <p className="text-19 leading-[1.48] fnt-lexend font-medium uppercase">{value}</p>
+                <p className="text-19 leading-[1.48] fnt-lexend font-medium uppercase"><RichText text={value} /></p>
               </div>
             ))}
           </ScrollReveal>
