@@ -22,13 +22,13 @@ export default async function Page({ params }: Props) {
   const data = await getCaseStudyCompany((await params).companyName);
   if (!data) notFound();
 
-  const { company, services, others } = data;
+  const { company, services, others, serviceLinks } = data;
   const { headlineResults, servicesSection, otherCaseStudies, cta } = company;
   const showOthers = otherCaseStudies?.visible !== false && others.length > 0;
 
   return (
     <>
-      <HeroSection company={company} />
+      <HeroSection company={company} serviceLinks={serviceLinks} />
       {headlineResults?.visible !== false && !!headlineResults?.items?.length && (
         <HeadlineResults {...headlineResults} />
       )}

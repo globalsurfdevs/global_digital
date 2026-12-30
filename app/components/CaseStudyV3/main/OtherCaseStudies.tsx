@@ -1,3 +1,4 @@
+import RichText from "@/app/components/common/RichText";
 import ScrollReveal from "../../animations/ScrollReveal";
 import SectionTitle from "../../common/SectionTitle";
 import SectionLabel from "../../common/SectionLabel";
@@ -19,9 +20,9 @@ export default function OtherCaseStudies({
     <section className="pb-120">
       <div className="container">
         <ScrollReveal>
-          <SectionLabel title={label} className="mb-60" />
+          <SectionLabel title={<RichText text={label} />} className="mb-60" />
           <div className="mb-8 flex flex-wrap items-center justify-between gap-5 xl:mb-[50px]">
-            <SectionTitle title={title} className="text-trim" />
+            <SectionTitle title={<RichText text={title} />} className="text-trim" />
             <Button href={CASE_STUDY_V3_PATH} variant="outline">
               View all case studies
             </Button>

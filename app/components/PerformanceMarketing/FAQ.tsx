@@ -1,5 +1,6 @@
 "use client";
 
+import RichText, { plainText } from "@/app/components/common/RichText";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import arrowactive from "@/public/assets/logos/arr-active.svg";
@@ -169,7 +170,7 @@ const FAQ: React.FC<PartnerListProps> = ({
                           <h3
                             className={` ${open === index ? "text-30 cursor-pointer text-black" : "text-30 text-gray1"}`}
                           >
-                            {index + 1}. {item.title}
+                            {index + 1}. <RichText text={item.title} />
                           </h3>
                           <Collapse isOpened={open === index}>
                             <div className="collapse-item pt-3 lg:pt-[22px]">
@@ -185,7 +186,7 @@ const FAQ: React.FC<PartnerListProps> = ({
                         <button
                           type="button"
                           className="grid w-[35px] shrink-0 place-items-center focus-visible:outline-offset-[-2px] lg:w-[45px]"
-                          aria-label={item.title}
+                          aria-label={plainText(item.title)}
                           aria-expanded={open === index}
                           disabled={isInitiallyHidden}
                           onClick={() => toggle(index)}

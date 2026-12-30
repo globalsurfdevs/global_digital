@@ -1,3 +1,4 @@
+import RichText from "@/app/components/common/RichText";
 import ScrollReveal from "../../animations/ScrollReveal";
 import { twMerge } from "tailwind-merge";
 import SectionLabel from "../../common/SectionLabel";
@@ -16,8 +17,8 @@ export default function SectionHeading({
 }) {
   return (
     <ScrollReveal>
-      <SectionLabel title={label} className={labelClassName} />
-      <SectionTitle title={title} className={twMerge("mt-60", titleClassName)} />
+      <SectionLabel title={<RichText text={label} />} className={labelClassName} />
+      <SectionTitle title={<RichText text={title} />} className={twMerge("mt-60", titleClassName)} />
     </ScrollReveal>
   );
 }
