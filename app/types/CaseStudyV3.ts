@@ -28,19 +28,41 @@ export type CtaSection = {
   description?: string;
   buttonText?: string;
 };
+/** How figures are shown: 20.0k, 19,497 or 36%. */
+export type TrafficFormat = "thousands" | "number" | "percent";
 export type TrafficChannel = {
   name?: string;
+  /** Text under the name. Falls back to the section's `periodLong`. */
+  caption?: string;
+  /** Thousands when not set. */
+  format?: TrafficFormat;
+  /** One figure per row, in the same order as `years`. */
   values?: (number | null)[];
   showNewBadge?: boolean;
 };
-export type TrafficSection = Section & {
+/** One chart: rows compared on a set of cards, with its own title and colour key. */
+export type TrafficChart = {
   subtitle?: string;
   periodText?: string;
   periodLong?: string;
   periodShort?: string;
-  years?: number[];
+  /** Row labels: years, or any text such as "Before". Older records hold numbers. */
+  years?: (string | number)[];
+  /** Colour key text per row, when it differs from `periodShort` and the label. */
+  legends?: string[];
+  /** Position of the one row shown in red. When not set, the last row is red. */
+  highlightRow?: number | null;
+  /** Colour key text for the other rows when one row is highlighted. */
+  otherLegend?: string;
+  compareCards?: boolean;
+  source?: string;
   channels?: TrafficChannel[];
 };
+export type TrafficSection = Section &
+  TrafficChart & {
+    /** Further charts under the first one, for data with different rows. */
+    moreCharts?: TrafficChart[];
+  };
 
 export type CaseStudyCompany = {
   _id: string;
@@ -90,6 +112,8 @@ export type CaseStudyService = {
   challenge?: InsightSectionData;
   approach?: Section & { items?: (TextItem & { icon?: string })[] };
   traffic?: TrafficSection;
+  /** Ad creatives shown side by side, such as Instagram ads. */
+  adImages?: Section & { items?: { image?: string; caption?: string }[] };
   aiSearch?: Section & { items?: { query?: string; image?: string }[] };
   results?: InsightSectionData;
   testimonial?: Section & {

@@ -18,7 +18,7 @@ export default function TrafficBar({ color, fraction, delay, labelLength }: Prop
       aria-hidden="true"
       className={`h-3.5 shrink-0 origin-left rounded-full ${color}`}
       style={{
-        width: fraction === null ? 1 : `calc((100% - 14.36px - ${labelLength * 0.72}em) * ${fraction})`,
+        width: fraction === null ? 1 : `max(4px, calc((100% - 14.36px - ${labelLength * 0.72}em) * ${fraction}))`,
       }}
       variants={{
         hidden: { scaleX: 0 },

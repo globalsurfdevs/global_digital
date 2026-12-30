@@ -16,6 +16,25 @@ const cta = {
   description: String,
   buttonText: String,
 };
+const trafficChart = {
+  subtitle: String,
+  periodText: String,
+  periodLong: String,
+  periodShort: String,
+  years: [String],
+  legends: [String],
+  highlightRow: Number,
+  otherLegend: String,
+  compareCards: Boolean,
+  source: String,
+  channels: list({
+    name: String,
+    caption: String,
+    format: { type: String, enum: ["thousands", "number", "percent"] },
+    values: [Number],
+    showNewBadge: Boolean,
+  }),
+};
 const otherCaseStudies = {
   ...section,
   items: [{ type: Schema.Types.ObjectId, ref: "CaseStudyCompany" }],
@@ -80,13 +99,10 @@ const serviceSchema = new Schema(
     },
     traffic: {
       ...section,
-      subtitle: String,
-      periodText: String,
-      periodLong: String,
-      periodShort: String,
-      years: [Number],
-      channels: list({ name: String, values: [Number], showNewBadge: Boolean }),
+      ...trafficChart,
+      moreCharts: list(trafficChart),
     },
+    adImages: { ...section, items: list({ image: String, caption: String }) },
     aiSearch: { ...section, items: list({ query: String, image: String }) },
     results: insight,
     testimonial: {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import AdImages from "@/app/components/CaseStudyV3/detail/AdImages";
 import AISearch from "@/app/components/CaseStudyV3/detail/AISearch";
 import Approach from "@/app/components/CaseStudyV3/detail/Approach";
 import HeroSection from "@/app/components/CaseStudyV3/detail/HeroSection";
@@ -44,6 +45,7 @@ export default async function Page({ params }: Props) {
     challenge,
     approach,
     traffic,
+    adImages,
     aiSearch,
     results,
     testimonial,
@@ -66,6 +68,7 @@ export default async function Page({ params }: Props) {
       {show(challenge, challenge?.title) && <InsightSection {...challenge} />}
       {show(approach, approach?.items) && <Approach {...approach} />}
       {show(traffic, traffic?.channels) && <TrafficComparison {...traffic} />}
+      {show(adImages, adImages?.items?.some(({ image }) => image)) && <AdImages {...adImages} />}
       {show(aiSearch, aiSearch?.items) && <AISearch {...aiSearch} />}
       {show(results, results?.title) && <InsightSection {...results} />}
       {show(testimonial, video || testimonial?.description?.trim()) && <Testimonial {...testimonial} />}

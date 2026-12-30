@@ -2,112 +2,171 @@
 
 import { Plus, Trash2 } from "lucide-react";
 import { AdminButton } from "@/app/components/AdminUI";
-import type { TrafficChannel } from "@/app/types/CaseStudyV3";
-import { MAX_TRAFFIC_YEARS } from "@/app/const/caseStudyV3";
+import type { TrafficChannel, TrafficFormat } from "@/app/types/CaseStudyV3";
+import { comparesCards, MAX_TRAFFIC_ROWS } from "@/app/const/caseStudyV3";
 import { useConfirm } from "./confirm";
 import IconAction from "./IconAction";
-import { ItemList, PageSection, TextField, Toggle, useFormFields } from "./form";
+import { ChoiceField, ItemList, PageSection, TextField, Toggle, useFormFields } from "./form";
 
 const inputClass =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200";
+  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200";
+const labelClass = "font-medium text-slate-700 dark:text-slate-200";
 
-function NumberField({
+const FORMATS: { value: TrafficFormat; label: string }[] = [
+  { value: "number", label: "Full number (19,497)" },
+  { value: "thousands", label: "Thousands (20.0k)" },
+  { value: "percent", label: "Percent (36%)" },
+];
+const UNITS: Record<TrafficFormat, string> = { number: "", thousands: " (thousands)", percent: " (%)" };
+
+const EMPTY_ROWS = ["", ""];
+
+function Input({
   label,
   value,
+  placeholder,
+  number,
   onChange,
 }: {
   label: string;
-  value?: number | null;
-  onChange: (value: number | null) => void;
+  value?: string | number | null;
+  placeholder?: string;
+  number?: boolean;
+  onChange: (value: string) => void;
 }) {
   return (
-    <label className="flex flex-col gap-1.5 text-sm">
-      <span className="font-medium text-slate-700">{label}</span>
+    <label className="flex min-w-0 flex-1 flex-col gap-1.5 text-sm">
+      <span className={labelClass}>{label}</span>
       <input
-        type="number"
-        step="any"
-        min={0}
+        {...(number && { type: "number", step: "any", min: 0 })}
         value={value ?? ""}
-        onChange={(event) => onChange(event.target.value === "" ? null : Number(event.target.value))}
+        placeholder={placeholder}
+        onChange={(event) => onChange(event.target.value)}
         className={inputClass}
       />
     </label>
   );
 }
 
-const EMPTY_YEARS = [null, null, null];
-
-/** Years compared across traffic channels, in thousands of sessions. */
-export default function TrafficFields() {
+/** One chart: rows compared on every card, such as years or before and after, and each card's figures. */
+function ChartFields({ path: base }: { path: string }) {
   const { get, set } = useFormFields();
   const confirm = useConfirm();
-  const saved: (number | null)[] = get("traffic.years") || [];
-  const years = saved.length ? saved : EMPTY_YEARS;
+  const saved: (string | number | null)[] = get(`${base}.years`) || [];
+  const rows = (saved.length ? saved : EMPTY_ROWS).map((label) => String(label ?? ""));
+  const legends: string[] = get(`${base}.legends`) || [];
+  const highlight: number | null = get(`${base}.highlightRow`) ?? null;
+  const periodShort: string = get(`${base}.periodShort`) || "";
 
-  const setYear = (index: number, value: number | null) =>
-    set("traffic.years", years.map((year, position) => (position === index ? value : year)));
-  const addYear = () => {
-    const last = years[years.length - 1];
-    set("traffic.years", [...years, last ? last + 1 : null]);
+  const setRow = (index: number, value: string) =>
+    set(`${base}.years`, rows.map((label, position) => (position === index ? value : label)));
+  const setLegend = (index: number, value: string) =>
+    set(`${base}.legends`, rows.map((_, position) => (position === index ? value : legends[position] || "")));
+  const addRow = () => {
+    const last = rows[rows.length - 1];
+    set(`${base}.years`, [...rows, /^\d{4}$/.test(last) ? String(Number(last) + 1) : ""]);
   };
-  // Channel figures are matched to years by position, so both are removed together.
-  const removeYear = (index: number) => {
+  // Figures and colour key texts are matched to rows by position, so all are removed together.
+  const removeRow = (index: number) => {
     const without = <T,>(items: T[]) => items.filter((_, position) => position !== index);
-    const channels: TrafficChannel[] = get("traffic.channels") || [];
+    const channels: TrafficChannel[] = get(`${base}.channels`) || [];
     const drop = () => {
-      set("traffic.years", without(years));
-      set("traffic.channels", channels.map((channel) => ({ ...channel, values: without(channel.values || []) })));
+      set(`${base}.years`, without(rows));
+      set(`${base}.legends`, without(legends));
+      set(`${base}.channels`, channels.map((channel) => ({ ...channel, values: without(channel.values || []) })));
+      if (highlight === index) set(`${base}.highlightRow`, null);
+      else if (highlight !== null && highlight > index) set(`${base}.highlightRow`, highlight - 1);
     };
-    if (!years[index] && !channels.some(({ values }) => values?.[index] != null)) return drop();
+    if (!rows[index] && !channels.some(({ values }) => values?.[index] != null)) return drop();
     confirm({
-      title: `Remove ${years[index] || `year ${index + 1}`}?`,
-      description: "Its figures are removed from every channel too. The change applies after you save.",
+      title: `Remove ${rows[index] || `row ${index + 1}`}?`,
+      description: "Its figures are removed from every card too. The change applies after you save.",
       onConfirm: drop,
     });
   };
 
   return (
-    <PageSection path="traffic" name="Traffic comparison">
+    <div className="space-y-5 md:col-span-2">
       <div className="grid gap-4 md:grid-cols-2">
-        <TextField path="traffic.subtitle" label="Chart title" />
-        <TextField path="traffic.periodText" label="Period next to chart title" placeholder="January–November 2024, 2025 and 2026" />
-        <TextField path="traffic.periodLong" label="Period on each card" placeholder="January–November" />
-        <TextField path="traffic.periodShort" label="Period in the colour key" placeholder="Jan–Nov" />
+        <TextField path={`${base}.subtitle`} label="Chart title" />
+        <TextField path={`${base}.periodText`} label="Period next to chart title" placeholder="January–November 2024, 2025 and 2026" />
+        <TextField path={`${base}.periodLong`} label="Caption on every card" placeholder="January–November" hint="A card can have its own caption instead." />
+        <TextField path={`${base}.periodShort`} label="Period in the colour key" placeholder="Jan–Nov" hint="Added before each row label." />
       </div>
-      <div className="grid gap-4 sm:grid-cols-3">
-        {years.map((year, index) => (
-          <div key={index} className="flex items-end gap-1">
-            <div className="min-w-0 flex-1">
-              <NumberField label={`Year ${index + 1}`} value={year} onChange={(value) => setYear(index, value)} />
-            </div>
-            {years.length > 1 && (
-              <IconAction label={`Remove year ${index + 1}`} danger onClick={() => removeYear(index)}>
+      <div className="space-y-3">
+        {rows.map((label, index) => (
+          <div key={index} className="flex items-end gap-3">
+            <Input
+              label={`Row ${index + 1}`}
+              value={label}
+              placeholder={["2025 or Before", "2026 or After"][index]}
+              onChange={(value) => setRow(index, value)}
+            />
+            <Input
+              label="Colour key text (optional)"
+              value={legends[index]}
+              placeholder={[periodShort, label].filter(Boolean).join(" ")}
+              onChange={(value) => setLegend(index, value)}
+            />
+            {rows.length > 1 && (
+              <IconAction label={`Remove row ${index + 1}`} danger onClick={() => removeRow(index)}>
                 <Trash2 className="size-4" />
               </IconAction>
             )}
           </div>
         ))}
+        <span className="block text-xs text-slate-500">
+          Years, months, “Before” and “After”, or channel names. Put the oldest first.
+        </span>
       </div>
-      {years.length < MAX_TRAFFIC_YEARS && (
-        <AdminButton variant="secondary" icon={<Plus className="size-4" />} onClick={addYear}>
-          Add year
+      {rows.length < MAX_TRAFFIC_ROWS && (
+        <AdminButton variant="secondary" icon={<Plus className="size-4" />} onClick={addRow}>
+          Add row
         </AdminButton>
       )}
-      <ItemList path="traffic.channels" item="Channel" empty={{ name: "", values: [], showNewBadge: false }}>
+      <div className="grid gap-4 md:grid-cols-2">
+        <label className="flex flex-col gap-1.5 text-sm">
+          <span className={labelClass}>Red row</span>
+          <select
+            value={highlight ?? ""}
+            onChange={(event) =>
+              set(`${base}.highlightRow`, event.target.value === "" ? null : Number(event.target.value))
+            }
+            className={`${inputClass} h-10`}
+          >
+            <option value="">Last row, with the others in greys</option>
+            {rows.map((label, index) =>
+              label ? (
+                <option key={index} value={index}>
+                  Only “{label}”, with the others in dark grey
+                </option>
+              ) : null,
+            )}
+          </select>
+        </label>
+        {highlight !== null && (
+          <TextField path={`${base}.otherLegend`} label="Colour key text for the other rows" placeholder="Others" />
+        )}
+      </div>
+      <ItemList path={`${base}.channels`} item="Card" empty={{ name: "", caption: "", format: "number", values: [], showNewBadge: false }}>
         {(item) => (
           <>
-            <TextField path={`${item}.name`} label="Channel name" />
+            <TextField path={`${item}.name`} label="Card title" placeholder="Organic search" />
+            <TextField path={`${item}.caption`} label="Caption (optional)" placeholder={get(`${base}.periodLong`) || "Full year · Sessions"} />
+            <ChoiceField path={`${item}.format`} label="Number format" options={FORMATS} fallback="thousands" />
             <Toggle path={`${item}.showNewBadge`} label="Show “New” badge" />
             <div className="grid gap-4 sm:grid-cols-3 md:col-span-2">
-              {years.map((year, index) => {
-                if (!year) return null;
+              {rows.map((label, index) => {
+                if (!label) return null;
                 const path = `${item}.values.${index}`;
+                const format: TrafficFormat = get(`${item}.format`) || "thousands";
                 return (
-                  <NumberField
+                  <Input
                     key={index}
-                    label={`${year} (thousands)`}
+                    number
+                    label={`${label}${UNITS[format]}`}
                     value={get(path)}
-                    onChange={(value) => set(path, value)}
+                    onChange={(value) => set(path, value === "" ? null : Number(value))}
                   />
                 );
               })}
@@ -115,6 +174,32 @@ export default function TrafficFields() {
           </>
         )}
       </ItemList>
+      <Toggle
+        path={`${base}.compareCards`}
+        label="Compare cards with each other"
+        hint="On: a card with small figures gets short bars. Off: the longest bar fills its own card. Keep off when cards measure different things."
+        fallback={comparesCards(get(base) || {})}
+      />
+      <TextField path={`${base}.source`} label="Source line (optional)" placeholder="Source: Google Analytics 4." hint="Small grey text under the cards." />
+    </div>
+  );
+}
+
+export default function TrafficFields() {
+  return (
+    <PageSection path="traffic" name="Before and after">
+      <ChartFields path="traffic" />
+      <div className="space-y-3 border-t border-slate-200 pt-5">
+        <div>
+          <span className="block text-sm font-semibold text-slate-900">More charts</span>
+          <span className="block text-xs text-slate-500">
+            For data with different rows, such as months next to channels. Shown under the chart above.
+          </span>
+        </div>
+        <ItemList path="traffic.moreCharts" item="Chart" empty={{ years: [], channels: [] }}>
+          {(chart) => <ChartFields path={chart} />}
+        </ItemList>
+      </div>
     </PageSection>
   );
 }
