@@ -61,15 +61,24 @@ export default async function Page({ params }: Props) {
     description,
   }));
 
+  const showKeyResults = show(keyResults, keyResults?.items);
+  const showChallenge = show(challenge, challenge?.title);
+  const showApproach = show(approach, approach?.items);
+  const showTraffic = show(traffic, traffic?.channels);
+  const showAdImages = show(adImages, adImages?.items?.some(({ image }) => image));
+  // A white section above AI search already leaves the gap; a grey or black one does not.
+  const whiteAboveAiSearch =
+    showTraffic || showAdImages || (showKeyResults && !showChallenge && !showApproach);
+
   return (
     <>
       <HeroSection company={company} service={service} />
-      {show(keyResults, keyResults?.items) && <KeyResults {...keyResults} />}
-      {show(challenge, challenge?.title) && <InsightSection {...challenge} />}
-      {show(approach, approach?.items) && <Approach {...approach} />}
-      {show(traffic, traffic?.channels) && <TrafficComparison {...traffic} />}
-      {show(adImages, adImages?.items?.some(({ image }) => image)) && <AdImages {...adImages} />}
-      {show(aiSearch, aiSearch?.items) && <AISearch {...aiSearch} />}
+      {showKeyResults && <KeyResults {...keyResults} />}
+      {showChallenge && <InsightSection {...challenge} />}
+      {showApproach && <Approach {...approach} />}
+      {showTraffic && <TrafficComparison {...traffic} />}
+      {showAdImages && <AdImages {...adImages} />}
+      {show(aiSearch, aiSearch?.items) && <AISearch {...aiSearch} spaceAbove={!whiteAboveAiSearch} />}
       {show(results, results?.title) && <InsightSection {...results} />}
       {show(testimonial, video || testimonial?.description?.trim()) && <Testimonial {...testimonial} />}
       {show(takeaways, takeaways?.items) && <Takeaways {...takeaways} />}
