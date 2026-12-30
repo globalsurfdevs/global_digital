@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import type { CaseStudyCompany, CaseStudyService } from "@/app/types/CaseStudyV3";
+import type { CaseStudyCompany, CaseStudyService, TrafficChart } from "@/app/types/CaseStudyV3";
 import { CASE_STUDY_V3_PATH } from "@/app/const/caseStudyV3";
 import { LoadingState, SectionCard } from "@/app/components/AdminUI";
 import { api, errorText, slugify } from "./api";
@@ -20,12 +20,29 @@ const newService: Partial<CaseStudyService> = {
   challenge: { label: "The challenge" },
   approach: { label: "What we did", title: "Our approach" },
   traffic: { label: "Before and after" },
+  adImages: { label: "Ad creatives" },
   aiSearch: { label: "AI search" },
   results: { label: "Results" },
   testimonial: { label: "Testimonial", title: "What our clients say" },
   takeaways: { label: "Takeaways" },
   otherCaseStudies: { label: "Other case studies", title: "More results from our clients" },
 };
+
+/** Row labels of a before and after chart, checked and without empty rows at the end. */
+function rowLabels(chart: TrafficChart = {}) {
+  const labels = (chart.years || []).map((label) => String(label ?? "").trim());
+  const years = labels.filter(Boolean);
+  if (
+    years.every((label) => /^\d{4}$/.test(label)) &&
+    years.some((year, index) => index > 0 && year <= years[index - 1])
+  ) {
+    throw new Error("Before and after: years must run from oldest to newest.");
+  }
+  if (years.length !== labels.findLastIndex(Boolean) + 1) {
+    throw new Error("Before and after: fill in the row labels in order, without gaps.");
+  }
+  return years;
+}
 
 function Editor({ companyId, id }: { companyId: string; id?: string }) {
   const router = useRouter();
@@ -49,18 +66,15 @@ function Editor({ companyId, id }: { companyId: string; id?: string }) {
 
   const save = async () => {
     try {
-      const years = data.traffic?.years?.filter(Boolean) || [];
-      if (years.some((year, index) => index > 0 && year <= years[index - 1])) {
-        throw new Error("Traffic years must run from oldest to newest.");
-      }
-      if (years.length !== (data.traffic?.years?.findLastIndex(Boolean) ?? -1) + 1) {
-        throw new Error("Fill in the traffic years in order, without gaps.");
-      }
       const body = {
         ...data,
         company: companyId,
         slug: data.slug || slugify(data.name || ""),
-        traffic: { ...data.traffic, years },
+        traffic: {
+          ...data.traffic,
+          years: rowLabels(data.traffic),
+          moreCharts: data.traffic?.moreCharts?.map((chart) => ({ ...chart, years: rowLabels(chart) })),
+        },
       };
       const result = await api<{ message: string; service: CaseStudyService }>(
         id ? `/services?id=${id}` : "/services",
@@ -155,10 +169,20 @@ function Editor({ companyId, id }: { companyId: string; id?: string }) {
         },
         {
           key: "data",
-          label: "Traffic and AI search",
+          label: "Traffic, ads and AI search",
           content: (
             <>
               <TrafficFields />
+              <PageSection path="adImages" name="Ad images" description="Upload each ad as its own image. Three fit in one row.">
+                <ItemList path="adImages.items" item="Ad" empty={{ image: "", caption: "" }}>
+                  {(item) => (
+                    <>
+                      <MediaField path={`${item}.image`} label="Ad image" hint="Tall images work best. Use the original file, at least 800 pixels wide." />
+                      <TextField path={`${item}.caption`} label="Caption (optional)" rows={2} placeholder="Valentine’s collection" />
+                    </>
+                  )}
+                </ItemList>
+              </PageSection>
               <PageSection path="aiSearch" name="AI search answers">
                 <ItemList path="aiSearch.items" item="Answer" empty={{ query: "", image: "" }}>
                   {(item) => (

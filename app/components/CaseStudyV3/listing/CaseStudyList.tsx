@@ -27,8 +27,7 @@ const CaseStudyList = ({ data, industries }: Props) => {
       <div className="container mx-auto py-4">
         <div>
           <div className="portfolio pb-[50px] lg:pb-[120px] ">
-            <ScrollReveal delay={0.1} className="relative z-20 flex flex-wrap items-center justify-between gap-4 border-b pb-30 mb-50">
-              <h3 className="text-gray1 text-18 fnt-lexend">Showing {showAll ? "all industries" : industry}</h3>
+            <ScrollReveal delay={0.1} className="relative z-20 flex border-b md:justify-end pb-30 mb-50">
               <IndustryDropdown
                 options={industries.map(({ name }) => name)}
                 value={industry}
