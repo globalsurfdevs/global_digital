@@ -26,11 +26,14 @@ async function getData(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { companyName } = await params;
   const { service } = await getData(params);
-  return caseStudyMetadata(service.seo, {
-    ...service.hero,
-    image: service.card?.image,
-  });
+  return caseStudyMetadata(
+    service.seo,
+    { ...service.hero, image: service.card?.image },
+    companyName,
+    service.slug,
+  );
 }
 
 /** A section shows when it is switched on and has content. */
