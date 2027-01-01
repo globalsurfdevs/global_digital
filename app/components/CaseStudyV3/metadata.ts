@@ -5,7 +5,6 @@ import type { CaseStudySeo } from "@/app/types/CaseStudyV3";
 
 type Fallback = { title?: string; description?: string; image?: string };
 
-/** v3 stays out of search results until it replaces the live case study section. */
 export function caseStudyMetadata(
   seo: CaseStudySeo = {},
   fallback: Fallback = {},
@@ -21,7 +20,6 @@ export function caseStudyMetadata(
     alternates: { canonical },
     title,
     description,
-    robots: { index: false, follow: false },
     openGraph: {
       url: canonical,
       title: seo.ogTitle || title,

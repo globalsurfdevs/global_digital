@@ -39,7 +39,17 @@ const HR_API_PATHS = [
   "/api/linkedin/bulk-delete",
 ];
 
-const PRIVATE_API_READ_PATHS = [
+// The only API data a visitor may read. Every other API path needs a login, so a
+// new route is private until it is added here.
+const PUBLIC_API_READ_PATHS = [
+  "/api/jobs",
+  // These two check the session themselves.
+  "/api/me",
+  "/api/case-studies/preview",
+];
+
+// Staff and applicant records. Reading them is also rate limited.
+const SENSITIVE_API_READ_PATHS = [
   "/api/career",
   "/api/linkedin",
   "/api/lead",
@@ -51,8 +61,8 @@ function pathMatches(path: string, prefix: string): boolean {
   return path === prefix || path.startsWith(`${prefix}/`);
 }
 
-function isPrivateApiRead(path: string): boolean {
-  return PRIVATE_API_READ_PATHS.some((prefix) => pathMatches(path, prefix));
+function isSensitiveApiRead(path: string): boolean {
+  return SENSITIVE_API_READ_PATHS.some((prefix) => pathMatches(path, prefix));
 }
 
 function isBlocked(request: NextRequest): boolean {
@@ -91,13 +101,12 @@ export default auth(async (request: NextRequest) => {
   const isLoggedIn = !!session?.user;
   const role = (session?.user as any)?.role || "user";
 
-  // All API writes are private by default. Reads that expose staff or
-  // applicant records are private too; public content GET routes stay public.
+  // Every API call needs a login, except reads of the public paths.
   const isApi = nextUrl.pathname.startsWith("/api/");
   const isApiWrite = !["GET", "HEAD", "OPTIONS"].includes(request.method);
   const isPrivateRead =
     ["GET", "HEAD"].includes(request.method) &&
-    isPrivateApiRead(nextUrl.pathname);
+    !PUBLIC_API_READ_PATHS.includes(nextUrl.pathname);
 
   if (isApi && (isApiWrite || isPrivateRead)) {
     if (!isLoggedIn) {
@@ -111,16 +120,18 @@ export default auth(async (request: NextRequest) => {
       return NextResponse.json({ message: "Forbidden" }, { status: 403 });
     }
 
-    const apiIp =
-      request.headers.get("x-vercel-ip") ||
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      "127.0.0.1";
-    const apiLimit = await ratelimit.limit(apiIp);
-    if (!apiLimit.success) {
-      return NextResponse.json(
-        { message: "Too many requests. Please try again later." },
-        { status: 429 },
-      );
+    if (isApiWrite || isSensitiveApiRead(nextUrl.pathname)) {
+      const apiIp =
+        request.headers.get("x-vercel-ip") ||
+        request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+        "127.0.0.1";
+      const apiLimit = await ratelimit.limit(apiIp);
+      if (!apiLimit.success) {
+        return NextResponse.json(
+          { message: "Too many requests. Please try again later." },
+          { status: 429 },
+        );
+      }
     }
   }
 
@@ -157,5 +168,6 @@ export default auth(async (request: NextRequest) => {
 export const config = {
   // Skip /api/auth: the auth() wrapper re-issues the session cookie on every
   // request it handles, which would undo the cookie deletion on sign-out.
-  matcher: ["/((?!api/auth).*)"],
+  // The closing slash matters: without it /api/authors would be skipped too.
+  matcher: ["/((?!api/auth/).*)"],
 };
