@@ -148,13 +148,16 @@ function ChartFields({ path: base }: { path: string }) {
           <TextField path={`${base}.otherLegend`} label="Colour key text for the other rows" placeholder="Others" />
         )}
       </div>
-      <ItemList path={`${base}.channels`} item="Card" empty={{ name: "", caption: "", format: "number", values: [], showNewBadge: false }}>
+      <ItemList path={`${base}.channels`} item="Card" empty={{ name: "", caption: "", format: "number", values: [], showNewBadge: false, visible: true }}>
         {(item) => (
           <>
             <TextField path={`${item}.name`} label="Card title" placeholder="Organic search" />
             <TextField path={`${item}.caption`} label="Caption (optional)" placeholder={get(`${base}.periodLong`) || "Full year · Sessions"} />
             <ChoiceField path={`${item}.format`} label="Number format" options={FORMATS} fallback="thousands" />
-            <Toggle path={`${item}.showNewBadge`} label="Show “New” badge" />
+            <div className="flex flex-wrap items-start gap-x-8 gap-y-3">
+              <Toggle path={`${item}.visible`} label="Show this card" hint="Off: hidden on the website, kept here." fallback />
+              <Toggle path={`${item}.showNewBadge`} label="Show “New” badge" />
+            </div>
             <div className="grid gap-4 sm:grid-cols-3 md:col-span-2">
               {rows.map((label, index) => {
                 if (!label) return null;

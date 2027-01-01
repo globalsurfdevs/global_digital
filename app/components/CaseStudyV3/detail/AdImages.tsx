@@ -12,13 +12,13 @@ export default function AdImages({ label = "", title = "", items = [] }: NonNull
       <div className="container">
         <SectionHeading label={label} title={title} titleClassName="text-trim" />
         <div className="mt-60 grid gap-5 sm:grid-cols-3 xl:gap-30">
-          {ads.map(({ image = "", caption }, index) => (
+          {ads.map(({ image = "", imageAlt, caption }, index) => (
             <ScrollReveal as="figure" delay={(index % 3) * 0.1} key={index} className="group">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[10px] border border-black/10 bg-graylight transition-colors duration-300 group-hover:bg-primary/10">
                 <div className="absolute inset-5 sm:inset-3 lg:inset-5 xl:inset-[30px]">
                   <Image
                     src={image}
-                    alt={plainText(caption) || `${plainText(title)} ${index + 1}`.trim()}
+                    alt={imageAlt?.trim() || plainText(caption) || `${plainText(title)} ${index + 1}`.trim()}
                     fill
                     sizes="(min-width: 640px) 30vw, 90vw"
                     // Ads contain small text, which the default compression blurs.

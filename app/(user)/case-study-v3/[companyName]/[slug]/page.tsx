@@ -14,6 +14,7 @@ import ProjectCTA from "@/app/components/CaseStudyV3/main/ProjectCTA";
 import { caseStudyMetadata } from "@/app/components/CaseStudyV3/metadata";
 import PageExtras from "@/app/components/CaseStudyV3/PageExtras";
 import FAQ from "@/app/components/PerformanceMarketing/FAQ";
+import { CASE_STUDY_V3_PATH, visibleCharts } from "@/app/const/caseStudyV3";
 import { getCaseStudyService } from "@/app/lib/services/case-study-v3.service";
 
 type Props = { params: Promise<{ companyName: string; slug: string }> };
@@ -64,10 +65,11 @@ export default async function Page({ params }: Props) {
     description,
   }));
 
+  const showFaq = show(faq, faqItems);
   const showKeyResults = show(keyResults, keyResults?.items);
   const showChallenge = show(challenge, challenge?.title);
   const showApproach = show(approach, approach?.items);
-  const showTraffic = show(traffic, traffic?.channels);
+  const showTraffic = show(traffic, traffic && visibleCharts(traffic));
   const showAdImages = show(adImages, adImages?.items?.some(({ image }) => image));
   // A white section above AI search already leaves the gap; a grey or black one does not.
   const whiteAboveAiSearch =
@@ -83,9 +85,9 @@ export default async function Page({ params }: Props) {
       {showAdImages && <AdImages {...adImages} />}
       {show(aiSearch, aiSearch?.items) && <AISearch {...aiSearch} spaceAbove={!whiteAboveAiSearch} />}
       {show(results, results?.title) && <InsightSection {...results} />}
-      {show(testimonial, video || testimonial?.description?.trim()) && <Testimonial {...testimonial} />}
+      {show(testimonial, video || testimonial?.description?.trim()) && <Testimonial {...testimonial} companyName={company.name} />}
       {show(takeaways, takeaways?.items) && <Takeaways {...takeaways} />}
-      {show(faq, faqItems) && (
+      {showFaq && (
         <FAQ data={faqItems} defActive="1" fullSpace page="service" />
       )}
       {show(otherCaseStudies, others) && (
@@ -103,7 +105,14 @@ export default async function Page({ params }: Props) {
         </>
       )}
       {show(cta, cta?.title) && <ProjectCTA {...cta} />}
-      <PageExtras seo={service.seo} />
+      <PageExtras
+        seo={service.seo}
+        page={{
+          path: `${CASE_STUDY_V3_PATH}/${(await params).companyName}/${service.slug}`,
+          image: service.seo?.ogImage || service.card?.image,
+          faq: showFaq ? faqItems : [],
+        }}
+      />
     </>
   );
 }

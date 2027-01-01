@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import RichText from "@/app/components/common/RichText";
-import { comparesCards } from "@/app/const/caseStudyV3";
+import { comparesCards, visibleCharts } from "@/app/const/caseStudyV3";
 import ScrollReveal from "../../animations/ScrollReveal";
 import SectionHeading from "./SectionHeading";
 import TrafficBar from "./TrafficBar";
@@ -111,9 +111,9 @@ function Chart({ chart, heading, half = false }: ChartProps) {
               >
                 {(name || caption || showNewBadge) && <div className="mb-4 flex items-center justify-between gap-2 border-b border-black/20 pb-4 md:mb-5 md:pb-5 xl:mb-[25px] xl:pb-[25px]">
                   <div>
-                    {name && <h3 className="text-40 leading-[1.275] group-hover:text-primary">
+                    {name && <p className="text-40 leading-[1.275] group-hover:text-primary">
                       <RichText text={name} />
-                    </h3>}
+                    </p>}
                     {caption && <p className="text-18 leading-[1.277777777777778] mt-[15px] uppercase text-gray1">
                       <RichText text={caption} />
                     </p>}
@@ -161,18 +161,20 @@ function Chart({ chart, heading, half = false }: ChartProps) {
   );
 }
 
-export default function TrafficComparison({ label = "", title = "", moreCharts = [], ...chart }: TrafficSection) {
+export default function TrafficComparison(section: TrafficSection) {
+  const { label = "", title = "" } = section;
+  const charts = visibleCharts(section);
   const heading = <SectionHeading label={label} title={title} titleClassName="text-trim" />;
   return (
     <section className="py-120">
       <div className="container">
-        {moreCharts.length === 0 ? (
-          <Chart chart={chart} heading={heading} />
+        {charts.length === 1 ? (
+          <Chart chart={charts[0]} heading={heading} />
         ) : (
           <>
             {heading}
             <div className="mt-50 grid gap-x-30 gap-y-60 lg:grid-cols-2 lg:gap-y-0">
-              {[chart, ...moreCharts].map((item, index) => (
+              {charts.map((item, index) => (
                 // The title, cards and source line share rows, so neighbouring charts stay level.
                 <div key={index} className={`lg:row-span-3 lg:grid lg:grid-rows-subgrid ${index > 1 ? "lg:mt-80" : ""}`}>
                   <Chart chart={item} half />

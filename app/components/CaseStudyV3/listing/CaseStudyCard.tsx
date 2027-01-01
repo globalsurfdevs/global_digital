@@ -22,7 +22,7 @@ export default function CaseStudyCard({ item, compact = false }: Props) {
         {item.card?.image && (
           <Image
             src={item.card.image}
-            alt=""
+            alt={item.card.imageAlt?.trim() || item.hero?.imageAlt?.trim() || item.name}
             className="h-full w-full object-cover"
             fill
           />

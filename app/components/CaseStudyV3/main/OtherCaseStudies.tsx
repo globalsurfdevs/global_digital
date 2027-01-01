@@ -22,7 +22,8 @@ export default function OtherCaseStudies({
         <ScrollReveal>
           <SectionLabel title={<RichText text={label} />} className="mb-60" />
           <div className="mb-8 flex flex-wrap items-center justify-between gap-5 xl:mb-[50px]">
-            <SectionTitle title={<RichText text={title} />} className="text-trim" />
+            {/* Without a title, the empty span keeps the button on the right. */}
+            {title?.trim() ? <SectionTitle title={<RichText text={title} />} className="text-trim" /> : <span />}
             <Button href={CASE_STUDY_V3_PATH} variant="outline">
               View all case studies
             </Button>

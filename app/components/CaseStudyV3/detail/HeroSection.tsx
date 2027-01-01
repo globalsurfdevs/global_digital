@@ -1,6 +1,5 @@
 import RichText from "@/app/components/common/RichText";
 import ScrollReveal from "../../animations/ScrollReveal";
-import SectionTitle from "../../common/SectionTitle";
 import Image from "next/image";
 import type { CaseStudyCompany, CaseStudyService } from "@/app/types/CaseStudyV3";
 
@@ -28,13 +27,13 @@ export default function HeroSection({ company, service }: { company: CaseStudyCo
           <ScrollReveal delay={0.1} className="flex flex-wrap gap-x-8 gap-y-5 2xl:gap-x-60">
             {facts.map(([label, value]) => (
               <div key={label} className="w-fit">
-                <h3 className="text-16 mb-[5px] font-medium text-gray1 leading-[1.5]">{label}</h3>
+                <p className="text-16 mb-[5px] font-medium text-gray1 leading-[1.5]">{label}</p>
                 <p className="text-19 leading-[1.48] fnt-lexend font-medium uppercase"><RichText text={value} /></p>
               </div>
             ))}
           </ScrollReveal>
           {services.length > 0 && <ScrollReveal delay={0.2} className="xl:max-w-[379px]">
-            <SectionTitle title="Services" variant="small" className="mb-[5px]" />
+            <p className="text-19 mb-[5px] font-medium text-[#9CA3AF] leading-[1.5] tracking-[-0.025em]">Services</p>
             <div className="flex gap-[5px] flex-wrap">
               {services.map((service) => (
                 <button key={service} className="border border-primary rounded-full text-19 text-black leading-[1.5] py-[9.5px] px-[17px] font-normal hover:bg-primary/10 transition-all duration-200">

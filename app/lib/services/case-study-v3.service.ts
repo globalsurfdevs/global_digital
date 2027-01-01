@@ -16,7 +16,7 @@ import connectDB from "@/lib/mongodb";
 import { unstable_cache } from "next/cache";
 import { draftMode } from "next/headers";
 
-const CARD_FIELDS = "name slug industry card";
+const CARD_FIELDS = "name slug industry card hero.imageAlt";
 const SORT = { index: 1, createdAt: 1 } as const;
 const plain = <T>(value: unknown): T => JSON.parse(JSON.stringify(value));
 /** Hidden items are only returned in admin preview. */

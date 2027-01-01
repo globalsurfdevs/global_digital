@@ -18,6 +18,8 @@ type Props = {
   videoId?: string;
   title?: string;
   thumbnail?: string;
+  /** Falls back to the title. */
+  thumbnailAlt?: string;
   className?: string;
 };
 
@@ -46,6 +48,7 @@ export default function YtVideo({
   videoId,
   title,
   thumbnail,
+  thumbnailAlt,
 }: Props) {
   const [playing, setPlaying] = useState(false);
 
@@ -80,7 +83,7 @@ export default function YtVideo({
                   fill
                   unoptimized
                   src={thumb}
-                  alt={heading}
+                  alt={thumbnailAlt || heading}
                   className="h-full w-full object-cover"
                   loading="lazy"
                 />

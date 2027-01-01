@@ -39,6 +39,8 @@ export type TrafficChannel = {
   /** One figure per row, in the same order as `years`. */
   values?: (number | null)[];
   showNewBadge?: boolean;
+  /** When false the card stays in the CMS but is not on the page. */
+  visible?: boolean;
 };
 /** One chart: rows compared on a set of cards, with its own title and colour key. */
 export type TrafficChart = {
@@ -72,7 +74,12 @@ export type CaseStudyCompany = {
   index?: number;
   industry?: string;
   logo?: string;
-  card?: { image?: string; categories?: string[] };
+  card?: {
+    image?: string;
+    /** Falls back to the banner alt text, then the company name. */
+    imageAlt?: string;
+    categories?: string[];
+  };
   hero?: {
     image?: string;
     imageAlt?: string;
@@ -99,7 +106,12 @@ export type CaseStudyService = {
   /** Detail page is ready; when false the card is shown without a link. */
   hasPage?: boolean;
   index?: number;
-  card?: { image?: string; description?: string };
+  card?: {
+    image?: string;
+    /** Falls back to the company and service names. */
+    imageAlt?: string;
+    description?: string;
+  };
   hero?: {
     title?: string;
     description?: string;
@@ -113,8 +125,14 @@ export type CaseStudyService = {
   approach?: Section & { items?: (TextItem & { icon?: string })[] };
   traffic?: TrafficSection;
   /** Ad creatives shown side by side, such as Instagram ads. */
-  adImages?: Section & { items?: { image?: string; caption?: string }[] };
-  aiSearch?: Section & { items?: { query?: string; image?: string }[] };
+  adImages?: Section & {
+    /** `imageAlt` falls back to the caption, then the section title. */
+    items?: { image?: string; imageAlt?: string; caption?: string }[];
+  };
+  aiSearch?: Section & {
+    /** `caption` says where and when the answer was seen. `imageAlt` falls back to the query. */
+    items?: { query?: string; caption?: string; image?: string; imageAlt?: string }[];
+  };
   results?: InsightSectionData;
   testimonial?: Section & {
     description?: string;
@@ -123,6 +141,8 @@ export type CaseStudyService = {
     video?: string;
     youtubeUrl?: string;
     thumbnail?: string;
+    /** Falls back to the company name and "testimonial video". */
+    thumbnailAlt?: string;
   };
   takeaways?: Section & { items?: TextItem[] };
   faq?: { visible?: boolean; items?: TextItem[] };
@@ -140,4 +160,4 @@ export type CaseStudyListing = {
 export type CaseStudyCardData = Pick<
   CaseStudyCompany,
   "_id" | "name" | "slug" | "industry" | "card"
->;
+> & { hero?: Pick<NonNullable<CaseStudyCompany["hero"]>, "imageAlt"> };

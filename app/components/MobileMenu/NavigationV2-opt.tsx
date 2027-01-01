@@ -351,25 +351,18 @@ export const Navigation: React.FC<MenuToggleProps> = ({
               xmlns="http://www.w3.org/2000/svg"
               className="group-hover:scale-105"
             >
-              <g clipPath="url(#clip0_65_39)">
-                <path
-                  d="M8.88346 1.26172L1.13281 8.8624"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeMiterlimit="10"
-                />
-                <path
-                  d="M1.13281 1.26172H8.88346V8.71245"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeMiterlimit="10"
-                />
-              </g>
-              <defs>
-                <clipPath id="clip0_65_39">
-                  <rect width="10" height="10" fill="white" />
-                </clipPath>
-              </defs>
+              <path
+                d="M8.88346 1.26172L1.13281 8.8624"
+                stroke="white"
+                strokeWidth="2"
+                strokeMiterlimit="10"
+              />
+              <path
+                d="M1.13281 1.26172H8.88346V8.71245"
+                stroke="white"
+                strokeWidth="2"
+                strokeMiterlimit="10"
+              />
             </svg>
           </div>
         </button>

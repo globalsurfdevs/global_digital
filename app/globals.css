@@ -1804,3 +1804,8 @@ input[type="number"] {
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
 }
+
+/* The chat button sits above everything, so it would cover an open popup. */
+body[data-scroll-locked] [data-id="zsalesiq"] {
+  display: none !important;
+}
