@@ -14,8 +14,8 @@ type Props = { params: Promise<{ companyName: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = await getCaseStudyCompany((await params).companyName);
   if (!data) notFound();
-  const { seo, hero, card } = data.company;
-  return caseStudyMetadata(seo, { ...hero, image: hero?.image || card?.image });
+  const { seo, hero, card, slug } = data.company;
+  return caseStudyMetadata(seo, { ...hero, image: hero?.image || card?.image }, slug);
 }
 
 export default async function Page({ params }: Props) {
