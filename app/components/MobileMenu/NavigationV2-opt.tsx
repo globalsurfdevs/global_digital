@@ -17,7 +17,7 @@ const baseMenuItems: MenuItemType[] = [
     url: "#",
     children: [
       { item: "Blogs", url: "/blogs" },
-      { item: "Case Studies", url: "/case-study" },
+      { item: "Case Studies", url: "/case-studies" },
     ],
   },
   { item: "CAREERS", url: "/careers" },

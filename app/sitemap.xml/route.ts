@@ -24,7 +24,7 @@ const STATIC_PATHS = [
   "/about-us",
   "/blogs",
   "/careers",
-  "/case-study",
+  "/case-studies",
   "/contact-us",
   "/cookie-policy",
   "/industries",

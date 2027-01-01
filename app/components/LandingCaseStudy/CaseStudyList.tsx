@@ -313,7 +313,7 @@
 //                       </div>
 
 //                       <Link
-//                         href={`/case-study/${formatLinkForCaseStudy(item.companyName)}`}
+//                         href={`/case-studies/${formatLinkForCaseStudy(item.companyName)}`}
 //                         className="absolute top-0 z-[1] h-full w-full"
 //                       ></Link>
 //                     </div>
@@ -416,7 +416,7 @@ const CaseStudyList = ({
                       </div>
 
                       <Link
-                        href={`/case-study/${formatLinkForCaseStudy(item.slug)}`}
+                        href={`/case-studies/${formatLinkForCaseStudy(item.slug)}`}
                         className="absolute top-0 z-[1] h-full w-full"
                       ></Link>
                     </div>

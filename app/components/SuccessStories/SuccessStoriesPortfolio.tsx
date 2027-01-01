@@ -62,7 +62,7 @@ export const SuccessStoriesPortfolio = ({
                       item.section === "portfolio new" ||
                       item.section === "portfolio"
                         ? `/portfolio/${formatLinkForPortfolio(item.slug || item.companyName)}`
-                        : `/case-study/${formatLinkForCaseStudy(item.companyName)}`
+                        : `/case-studies/${formatLinkForCaseStudy(item.companyName)}`
                     }
                     className="group relative flex h-full flex-col"
                   >

@@ -6,7 +6,7 @@ type FaqItem = { title: string; description: string };
 
 /** What the page itself knows, so it never has to be typed into the CMS. */
 export type PageFacts = {
-  /** Path of the page, such as `/case-study/bafco/seo`. */
+  /** Path of the page, such as `/case-studies/bafco/seo`. */
   path: string;
   image?: string;
   /** Questions shown on the page; empty when the section is hidden. */

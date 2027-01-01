@@ -9,7 +9,7 @@ export const stories = [
     title2: "The Story Behind Garden Concept’s 77.54% Traffic Growth",
     description2:
       "Explore The Garden Concept’s digital marketing strategy for boosting overall web traffic and store visit. ",
-    url: "case-study/the-garden-concept",
+    url: "case-studies/the-garden-concept",
   },
   {
     title1: "Seleo",
@@ -19,7 +19,7 @@ export const stories = [
     title2: "The Secrets Behind Seleo’s 10x Revenue Growth ",
     description2:
       "Discover how Seleo achieved remarkable growth through innovative strategies that enhanced online engagement and business success. ",
-    url: "case-study/seleo",
+    url: "case-studies/seleo",
   },
   {
     title1: "Assent Steel ",
@@ -29,7 +29,7 @@ export const stories = [
     title2: "How Assent Steel Doubled Its Website Traffic ",
     description2:
       "Explore Inside Assent Steel’s 2x Traffic Success and uncover how smart strategies and data-driven tactics doubled their website traffic. ",
-    url: "case-study/assent-steel",
+    url: "case-studies/assent-steel",
   },
   // {
   //   title1: "Assent Steel ",
@@ -39,6 +39,6 @@ export const stories = [
   //   title2: "How Assent Steel Doubled Its Website Traffic ",
   //   description2:
   //     "Explore Inside Assent Steel’s 2x Traffic Success and uncover how smart strategies and data-driven tactics doubled their website traffic. ",
-  //   url: "case-study/assent-steel",
+  //   url: "case-studies/assent-steel",
   // },
 ];

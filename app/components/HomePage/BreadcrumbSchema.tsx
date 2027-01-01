@@ -5,7 +5,6 @@ import React from "react";
 
 // Names that cannot be worked out from the address.
 const SEGMENT_NAMES: Record<string, string> = {
-  "case-study": "Case Studies",
   seo: "SEO",
   bafco: "BAFCO",
   gosha: "goshá",

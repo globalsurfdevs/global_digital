@@ -56,7 +56,7 @@ export const menuItems = [
       {
         item: "Case Studies",
         svg: assets.casestudy,
-        url: "/case-study",
+        url: "/case-studies",
       },
     ],
     url: "#",

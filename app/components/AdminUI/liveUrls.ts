@@ -25,5 +25,5 @@ export const portfolioLiveUrl = (item: {
         : formatLinkForPortfolio(item.companyName)
       : "");
   if (!slug) return null;
-  return isCaseStudy ? `/case-study/${slug}` : `/portfolio/${slug}`;
+  return isCaseStudy ? `/case-studies/${slug}` : `/portfolio/${slug}`;
 };

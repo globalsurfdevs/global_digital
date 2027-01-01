@@ -294,7 +294,7 @@ const Header = ({ navigation }: { navigation: HeaderNavigationPillar[] }) => {
                       <span>Blogs</span>
                     </Link>
                     <Link
-                      href="/case-study"
+                      href="/case-studies"
                       className="flex items-center gap-3 rounded-md px-4 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-100"
                     >
                       <Image

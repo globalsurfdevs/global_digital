@@ -58,19 +58,24 @@ const nextConfig: NextConfig = {
       // ================================== Case studies ============================================
       {
         source: "/case-study-v3/:path*",
-        destination: "/case-study/:path*",
+        destination: "/case-studies/:path*",
         permanent: true,
       },
       // Not part of the new case studies.
       {
-        source: "/case-study/the-garden-concept/:variant*",
-        destination: "/case-study",
+        source: "/:section(case-study|case-studies)/the-garden-concept/:variant*",
+        destination: "/case-studies",
         permanent: true,
       },
       // Design variants of the previous case study pages.
       {
         source: "/case-study/:company/:variant(v2|v3)",
-        destination: "/case-study/:company",
+        destination: "/case-studies/:company",
+        permanent: true,
+      },
+      {
+        source: "/case-study/:path*",
+        destination: "/case-studies/:path*",
         permanent: true,
       },
       // ===============================================================================================

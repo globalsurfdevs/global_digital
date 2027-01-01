@@ -74,7 +74,7 @@ const ServiceDetail = async ({ service, slug }: Props) => {
       id: index + 1,
       client: item.project.companyName,
       logo: item.project.logo,
-      href: `/case-study/${item.project.slug}`,
+      href: `/case-studies/${item.project.slug}`,
       ...item,
     })),
   };
