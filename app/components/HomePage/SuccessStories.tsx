@@ -147,7 +147,7 @@ const SuccessStories = ({ clientTitle }: { clientTitle: string }) => {
                     </p>
                   </div>
                   <Link
-                    href={`/case-study/${item.portfolios.slug}`}
+                    href={`/case-studies/${item.portfolios.slug}`}
                     className="absolute left-0 right-0 top-0 h-full w-full"
                   ></Link>
                 </div>

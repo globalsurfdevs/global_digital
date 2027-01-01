@@ -533,7 +533,7 @@ const PortfolioList = ({
                         href={
                           item.section == "case study" ||
                           item.section == "case study new"
-                            ? `/case-study/${formatLinkForCaseStudy(item.companyName)}`
+                            ? `/case-studies/${formatLinkForCaseStudy(item.companyName)}`
                           : `${item.portfolioSource === "new" && item.isNewPortfolioPublished !== true ? "/portfolio/v2" : "/portfolio"}/${formatLinkForPortfolio(item.slug || item.companyName)}`
                         }
                         className="absolute top-0 z-[1] h-full w-full"

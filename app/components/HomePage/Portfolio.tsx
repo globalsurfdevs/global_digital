@@ -92,7 +92,7 @@ const Portfolio = ({
                         href={
                           item.section == "portfolio"
                             ? `/portfolio/${formatLinkForPortfolio(item.slug)}`
-                            : `/case-study/${formatLinkForCaseStudy(item.companyName)}`
+                            : `/case-studies/${formatLinkForCaseStudy(item.companyName)}`
                         }
                         className="absolute left-0 top-0 z-10 h-full w-full"
                       ></Link>

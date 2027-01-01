@@ -1,7 +1,7 @@
 import type { TrafficChart, TrafficSection } from "@/app/types/CaseStudyV3";
 
 /** Public base path, matching the route folder. */
-export const CASE_STUDY_V3_PATH = "/case-study";
+export const CASE_STUDY_V3_PATH = "/case-studies";
 export const SITE_URL = "https://www.globalsurf.ae";
 export const CASE_STUDY_V3_TAG = "case-studies-v3";
 
