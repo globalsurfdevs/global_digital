@@ -1,34 +1,22 @@
-import React from "react";
-import { Metadata } from "next";
-import LandingCaseStudy from "@/app/components/LandingCaseStudy";
-import { getCaseStudies } from "@/app/lib/services/case-study.service";
-import { getIndustries } from "@/app/lib/services/industries.service";
+import type { Metadata } from "next";
+import CaseStudyList from "@/app/components/CaseStudyV3/listing/CaseStudyList";
+import ListingHero from "@/app/components/CaseStudyV3/listing/ListingHero";
+import { caseStudyMetadata } from "@/app/components/CaseStudyV3/metadata";
+import PageExtras from "@/app/components/CaseStudyV3/PageExtras";
+import { getCaseStudyListing } from "@/app/lib/services/case-study-v3.service";
 
-type Data = {
-  caseStudy: {
-    metaTitle: string;
-    metaDescription: string;
-  }[];
-};
-interface Canonicals {
-  canonical: string;
-}
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: "Case Studies | Performance & Creative Results | GS Digital",
-    description:
-      "Explore case studies showing ROI-driven results across SEO, PPC, social and web development for Dubai clients. See measurable outcomes and approaches.",
-    alternates: {
-      canonical: "https://www.globalsurf.ae/case-study",
-    },
-  };
+  const { listing } = await getCaseStudyListing();
+  return caseStudyMetadata(listing.seo, listing);
 }
 
-const page = async () => {
-  const caseStudy = await getCaseStudies();
-  const industries = await getIndustries();
-
-  return <LandingCaseStudy data={caseStudy} industries={industries ?? []} />;
-};
-
-export default page;
+export default async function Page() {
+  const { listing, companies, industries } = await getCaseStudyListing();
+  return (
+    <>
+      <ListingHero title={listing.title} description={listing.description} />
+      <CaseStudyList data={companies} industries={industries} />
+      <PageExtras seo={listing.seo} />
+    </>
+  );
+}

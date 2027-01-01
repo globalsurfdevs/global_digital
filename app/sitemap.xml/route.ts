@@ -9,6 +9,11 @@ import ServicePillar from "../models/ServicePiller";
 import SubService from "../models/SubService";
 import Service from "../models/Service";
 import SitemapBackup from "@/app/models/SitemapBackup";
+import { CASE_STUDY_V3_PATH } from "@/app/const/caseStudyV3";
+import {
+  CaseStudyCompanyModel,
+  CaseStudyServiceModel,
+} from "@/app/models/CaseStudyV3";
 
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.globalsurf.ae"
@@ -70,6 +75,8 @@ export async function GET() {
       servicePillars,
       subServices,
       services,
+      caseStudyCompanies,
+      caseStudyServices,
     ] = await Promise.all([
       Blog.find({ isHidden: false, slug: { $type: "string", $ne: "" } })
         .select("slug publishedAt updatedAt")
@@ -91,6 +98,12 @@ export async function GET() {
         .lean(),
       Service.find({ "items.slug": { $type: "string", $ne: "" } })
         .select("items.slug items.updatedAt")
+        .lean(),
+      CaseStudyCompanyModel.find({ isPublished: true })
+        .select("slug updatedAt")
+        .lean(),
+      CaseStudyServiceModel.find({ isPublished: true, hasPage: true })
+        .select("company slug updatedAt")
         .lean(),
     ]);
 
@@ -144,14 +157,25 @@ export async function GET() {
 
     portfolioItems.forEach((item) => {
       if (!item.slug) return;
-      const isCaseStudy = ["case study", "case study new"].includes(
-        item.section,
-      );
-      const pathPrefix = isCaseStudy ? "/case-study" : "/portfolio";
+      // Case studies have their own pages, added below.
+      if (["case study", "case study new"].includes(item.section)) return;
       addUrl(
-        `${pathPrefix}/${encodeURIComponent(item.slug)}`,
+        `/portfolio/${encodeURIComponent(item.slug)}`,
         toLastModified(item.updatedAt),
       );
+    });
+
+    caseStudyCompanies.forEach((company) => {
+      const companyPath = `${CASE_STUDY_V3_PATH}/${encodeURIComponent(company.slug)}`;
+      addUrl(companyPath, toLastModified(company.updatedAt));
+      caseStudyServices
+        .filter((service) => String(service.company) === String(company._id))
+        .forEach((service) =>
+          addUrl(
+            `${companyPath}/${encodeURIComponent(service.slug)}`,
+            toLastModified(service.updatedAt),
+          ),
+        );
     });
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Array.from(

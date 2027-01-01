@@ -2,7 +2,7 @@ import { auth } from "@/auth";
 import { CASE_STUDY_V3_TAG } from "@/app/const/caseStudyV3";
 import connectDB from "@/lib/mongodb";
 import mongoose from "mongoose";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
 export class ApiError extends Error {
@@ -85,4 +85,7 @@ export function checkNameAndSlug(doc: { name?: string; slug?: string }) {
   }
 }
 
-export const refreshCaseStudies = () => revalidateTag(CASE_STUDY_V3_TAG);
+export const refreshCaseStudies = () => {
+  revalidateTag(CASE_STUDY_V3_TAG);
+  revalidatePath("/sitemap.xml");
+};

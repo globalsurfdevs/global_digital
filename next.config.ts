@@ -55,6 +55,25 @@ const nextConfig: NextConfig = {
   // },
   async redirects() {
     return [
+      // ================================== Case studies ============================================
+      {
+        source: "/case-study-v3/:path*",
+        destination: "/case-study/:path*",
+        permanent: true,
+      },
+      // Not part of the new case studies.
+      {
+        source: "/case-study/the-garden-concept/:variant*",
+        destination: "/case-study",
+        permanent: true,
+      },
+      // Design variants of the previous case study pages.
+      {
+        source: "/case-study/:company/:variant(v2|v3)",
+        destination: "/case-study/:company",
+        permanent: true,
+      },
+      // ===============================================================================================
       {
         source: "/performance-marketing",
         destination: "/performance-marketing-agency-dubai",

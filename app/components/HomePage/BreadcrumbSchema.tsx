@@ -3,6 +3,14 @@
 import { usePathname } from "next/navigation";
 import React from "react";
 
+// Names that cannot be worked out from the address.
+const SEGMENT_NAMES: Record<string, string> = {
+  "case-study": "Case Studies",
+  seo: "SEO",
+  bafco: "BAFCO",
+  gosha: "goshá",
+};
+
 const BreadcrumbSchema = () => {
   const pathname = usePathname();
 
@@ -36,10 +44,12 @@ const BreadcrumbSchema = () => {
       },
     },
     ...segments.map((segment, index) => {
-      const name = segment
-        .split("-")
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" "); // e.g. "web-development" -> "Web Development"
+      const name =
+        SEGMENT_NAMES[segment] ??
+        segment
+          .split("-")
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(" "); // e.g. "web-development" -> "Web Development"
 
       const url = `${baseUrl}/${segments.slice(0, index + 1).join("/")}`;
 

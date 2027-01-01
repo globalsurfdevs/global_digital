@@ -6,9 +6,6 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Case Studies | Performance & Creative Results | GS Digital",
     description:
       "Explore case studies showing ROI-driven results across SEO, PPC, social and web development for Dubai clients. See measurable outcomes and approaches.",
-    alternates: {
-      canonical: "https://www.globalsurf.ae/case-study",
-    },
   };
 }
 
