@@ -28,7 +28,7 @@ const CaseStudyServices = ({ company, services, divider }: Props) => {
             services.map((item,index)=>(
               <ScrollReveal key={item.slug} delay={index * 0.1}>
                 <CardShell href={item.hasPage ? `${CASE_STUDY_V3_PATH}/${company.slug}/${item.slug}` : undefined}>
-                  {item.card?.image && <Image src={item.card.image} alt="" width={1000} height={400} className="rounded-[10px]" />}
+                  {item.card?.image && <Image src={item.card.image} alt={item.card.imageAlt?.trim() || `${company.name} ${item.name}`} width={1000} height={400} className="rounded-[10px]" />}
                   <div className="pt-50 pb-60 px-40 transition-all duration-300">
                    <div className="flex pb-50">
                       <button className="btn-static-outline-transparent group-hover:border-primary group-hover:text-white group-hover:bg-primary">{item.name}</button>

@@ -118,7 +118,15 @@ function Editor({ companyId, id }: { companyId: string; id?: string }) {
                 <div className="grid gap-4 md:grid-cols-2">
                   <TextField path="name" label="Service name" />
                   <SlugField basePath={`${CASE_STUDY_V3_PATH}/${company.slug}`} saved={Boolean(id)} />
-                  <MediaField path="card.image" label="Card image" />
+                  <div className="flex flex-col gap-4">
+                    <MediaField path="card.image" label="Card image" />
+                    <TextField
+                      path="card.imageAlt"
+                      label="Card image alt text (optional)"
+                      placeholder={`${company.name} ${data.name || ""}`.trim()}
+                      hint="Describes the image for search engines and screen readers. When empty, the company and service names are used."
+                    />
+                  </div>
                   <TextField path="card.description" label="Card text" rows={3} />
                 </div>
               </SectionCard>
@@ -174,21 +182,28 @@ function Editor({ companyId, id }: { companyId: string; id?: string }) {
             <>
               <TrafficFields />
               <PageSection path="adImages" name="Ad images" description="Upload each ad as its own image. Three fit in one row.">
-                <ItemList path="adImages.items" item="Ad" empty={{ image: "", caption: "" }}>
+                <ItemList path="adImages.items" item="Ad" empty={{ image: "", imageAlt: "", caption: "" }}>
                   {(item) => (
                     <>
                       <MediaField path={`${item}.image`} label="Ad image" hint="Tall images work best. Use the original file, at least 800 pixels wide." />
-                      <TextField path={`${item}.caption`} label="Caption (optional)" rows={2} placeholder="Valentine’s collection" />
+                      <div className="flex flex-col gap-4">
+                        <TextField path={`${item}.imageAlt`} label="Image alt text (optional)" rows={2} hint="Describes the ad for search engines and screen readers. When empty, the caption or section title is used." />
+                        <TextField path={`${item}.caption`} label="Caption (optional)" rows={2} placeholder="Valentine’s collection" />
+                      </div>
                     </>
                   )}
                 </ItemList>
               </PageSection>
               <PageSection path="aiSearch" name="AI search answers">
-                <ItemList path="aiSearch.items" item="Answer" empty={{ query: "", image: "" }}>
+                <ItemList path="aiSearch.items" item="Answer" empty={{ query: "", caption: "", image: "", imageAlt: "" }}>
                   {(item) => (
                     <>
                       <MediaField path={`${item}.image`} label="Screenshot" />
-                      <TextField path={`${item}.query`} label="Search query" rows={2} hint="Quotation marks are added automatically." />
+                      <div className="flex flex-col gap-4">
+                        <TextField path={`${item}.query`} label="Search query" rows={2} hint="Quotation marks are added automatically." />
+                        <TextField path={`${item}.caption`} label="Caption (optional)" rows={3} placeholder="Google AI Mode, UAE, 11 December 2026. The company is named among the leading brands." hint="Smaller text under the search query: the platform, the date and what the answer shows." />
+                        <TextField path={`${item}.imageAlt`} label="Screenshot alt text (optional)" rows={2} hint="Describes the screenshot for search engines and screen readers. When empty, the search query is used." />
+                      </div>
                     </>
                   )}
                 </ItemList>
@@ -220,7 +235,15 @@ function Editor({ companyId, id }: { companyId: string; id?: string }) {
                       <MediaField path="testimonial.video" label="Video file" kind="video" />
                     )}
                   </div>
-                  <MediaField path="testimonial.thumbnail" label="Video thumbnail" />
+                  <div className="flex flex-col gap-4">
+                    <MediaField path="testimonial.thumbnail" label="Video thumbnail" />
+                    <TextField
+                      path="testimonial.thumbnailAlt"
+                      label="Thumbnail alt text (optional)"
+                      placeholder={`${company.name} testimonial video`}
+                      hint="Describes the thumbnail for search engines and screen readers. When empty, the company name and “testimonial video” are used."
+                    />
+                  </div>
                 </div>
               </PageSection>
               <PageSection path="takeaways" name="Takeaways">
@@ -233,7 +256,12 @@ function Editor({ companyId, id }: { companyId: string; id?: string }) {
                   )}
                 </ItemList>
               </PageSection>
-              <PageSection path="faq" name="FAQ" heading={false}>
+              <PageSection
+                path="faq"
+                name="FAQ"
+                heading={false}
+                description="The FAQ schema for search engines is created from these questions automatically. There is no need to add it in the SEO tab."
+              >
                 <ItemList path="faq.items" item="Question" empty={{ title: "", description: "" }}>
                   {(item) => (
                     <>
@@ -248,7 +276,7 @@ function Editor({ companyId, id }: { companyId: string; id?: string }) {
             </>
           ),
         },
-        { key: "seo", label: "SEO", content: <SeoFields /> },
+        { key: "seo", label: "SEO", content: <SeoFields servicePage /> },
       ]}
     />
   );

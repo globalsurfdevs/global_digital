@@ -21,9 +21,10 @@ export default function ProjectCTA({
           }
         />
         <p className="text-18 mt-2 leading-[1.45] text-white/65"><RichText text={description} /></p>
+        {/* On phones the text scales with the screen, so the longest button text stays on one line. */}
         <Link
           href="/contact-us"
-          className="text-30 inline-block mt-8 rounded-full border border-primary px-6 3xl:pl-[38px] 3xl:pr-[37px] py-3 uppercase transition-colors duration-300 hover:bg-primary focus-visible:outline-offset-4 lg:mt-10 lg:px-12"
+          className="text-30 inline-block mt-8 rounded-full border border-primary px-6 text-center max-sm:px-4 max-sm:text-[clamp(14px,4.5vw,24px)] 3xl:pl-[38px] 3xl:pr-[37px] py-3 uppercase transition-colors duration-300 hover:bg-primary focus-visible:outline-offset-4 lg:mt-10 lg:px-12"
         >
           {plainText(buttonText)}
         </Link>

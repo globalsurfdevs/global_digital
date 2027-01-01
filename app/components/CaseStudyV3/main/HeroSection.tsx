@@ -22,7 +22,7 @@ export default function HeroSection({ company, serviceLinks = {} }: Props) {
             src={hero.image}
             width={1920}
             height={910}
-            alt={hero.imageAlt || ""}
+            alt={hero.imageAlt?.trim() || name}
             className="aspect-[1920/910] max-h-[910px] w-full object-cover"
           />
         </ScrollReveal>

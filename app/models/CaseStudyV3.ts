@@ -33,6 +33,7 @@ const trafficChart = {
     format: { type: String, enum: ["thousands", "number", "percent"] },
     values: [Number],
     showNewBadge: Boolean,
+    visible,
   }),
 };
 const otherCaseStudies = {
@@ -52,7 +53,11 @@ const companySchema = new Schema(
     index: { type: Number, default: 0 },
     industry: { type: String, trim: true },
     logo: String,
-    card: { image: String, categories: [String] },
+    card: {
+      image: String,
+      imageAlt: { type: String, trim: true },
+      categories: [String],
+    },
     hero: {
       image: String,
       imageAlt: String,
@@ -82,7 +87,11 @@ const serviceSchema = new Schema(
     isPublished: { type: Boolean, default: false },
     hasPage: { type: Boolean, default: false },
     index: { type: Number, default: 0 },
-    card: { image: String, description: String },
+    card: {
+      image: String,
+      imageAlt: { type: String, trim: true },
+      description: String,
+    },
     hero: {
       title: String,
       description: String,
@@ -102,8 +111,23 @@ const serviceSchema = new Schema(
       ...trafficChart,
       moreCharts: list(trafficChart),
     },
-    adImages: { ...section, items: list({ image: String, caption: String }) },
-    aiSearch: { ...section, items: list({ query: String, image: String }) },
+    adImages: {
+      ...section,
+      items: list({
+        image: String,
+        imageAlt: { type: String, trim: true },
+        caption: String,
+      }),
+    },
+    aiSearch: {
+      ...section,
+      items: list({
+        query: String,
+        caption: String,
+        image: String,
+        imageAlt: { type: String, trim: true },
+      }),
+    },
     results: insight,
     testimonial: {
       ...section,
@@ -112,6 +136,7 @@ const serviceSchema = new Schema(
       video: String,
       youtubeUrl: String,
       thumbnail: String,
+      thumbnailAlt: { type: String, trim: true },
     },
     takeaways: {
       ...section,

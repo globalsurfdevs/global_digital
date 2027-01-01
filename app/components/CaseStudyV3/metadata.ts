@@ -1,5 +1,5 @@
 import { plainText } from "@/app/components/common/RichText";
-import { CASE_STUDY_V3_PATH } from "@/app/const/caseStudyV3";
+import { CASE_STUDY_V3_PATH, SITE_URL } from "@/app/const/caseStudyV3";
 import type { Metadata } from "next";
 import type { CaseStudySeo } from "@/app/types/CaseStudyV3";
 
@@ -17,7 +17,7 @@ export function caseStudyMetadata(
   const twitterImage = seo.twitterImage || image;
   const canonical = [CASE_STUDY_V3_PATH, ...slugs].join("/");
   return {
-    metadataBase: new URL("https://www.globalsurf.ae"),
+    metadataBase: new URL(SITE_URL),
     alternates: { canonical },
     title,
     description,
@@ -28,11 +28,13 @@ export function caseStudyMetadata(
       description: seo.ogDescription || description,
       siteName: "GS Digital",
       locale: "en_AE",
-      type: "website",
+      // Service detail pages are articles; the listing and company pages are not.
+      type: slugs.length === 2 ? "article" : "website",
       images: image ? [{ url: image, alt: seo.ogImageAlt }] : undefined,
     },
     twitter: {
       card: "summary_large_image",
+      site: "@GlobalSurf_D",
       title: seo.twitterTitle || seo.ogTitle || title,
       description: seo.twitterDescription || seo.ogDescription || description,
       images: twitterImage ? [twitterImage] : undefined,

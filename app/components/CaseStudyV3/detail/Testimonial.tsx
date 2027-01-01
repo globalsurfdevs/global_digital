@@ -4,7 +4,9 @@ import SectionHeading from "./SectionHeading";
 import CaseStudyVideo from "./CaseStudyVideo";
 import type { CaseStudyService } from "@/app/types/CaseStudyV3";
 
-export default function Testimonial({ label = "", title = "", description, videoType, video: upload, youtubeUrl, thumbnail }: NonNullable<CaseStudyService["testimonial"]>) {
+type Props = NonNullable<CaseStudyService["testimonial"]> & { companyName: string };
+
+export default function Testimonial({ companyName, label = "", title = "", description, videoType, video: upload, youtubeUrl, thumbnail, thumbnailAlt }: Props) {
   const video = videoType === "youtube" ? youtubeUrl : upload;
 
   // Without a video, the quote itself takes the main space.
@@ -27,7 +29,12 @@ export default function Testimonial({ label = "", title = "", description, video
     <section className="py-120">
       <div className="container grid items-center gap-8 lg:grid-cols-[1.6fr_1fr] 2xl:grid-cols-[933px_auto] xl:gap-[6%] 2xl:gap-[100px]">
         <ScrollReveal className="relative aspect-[933/538] w-full max-w-[933px] overflow-hidden rounded-[10px] bg-[#601a14]">
-          <CaseStudyVideo video={video} title={plainText(title)} thumbnail={thumbnail} />
+          <CaseStudyVideo
+            video={video}
+            title={plainText(title)}
+            thumbnail={thumbnail}
+            thumbnailAlt={thumbnailAlt?.trim() || `${companyName} testimonial video`}
+          />
         </ScrollReveal>
         <div className="max-w-[460px]">
           <SectionHeading label={label} title={title} titleClassName="text-trim" />

@@ -4,10 +4,10 @@ import { useState } from "react";
 import Image from "next/image";
 import YtVideo from "../../Portfolio-details/YtVideo";
 
-type Props = { video: string; title: string; thumbnail?: string };
+type Props = { video: string; title: string; thumbnail?: string; thumbnailAlt: string };
 
 /** Plays YouTube links through the shared player, and any other URL (such as a Dropbox upload) directly. */
-export default function CaseStudyVideo({ video, title, thumbnail }: Props) {
+export default function CaseStudyVideo({ video, title, thumbnail, thumbnailAlt }: Props) {
   const [playing, setPlaying] = useState(false);
   const playIcon = (
     <Image src="/images/case-studies/vdo-play-icon.svg" alt="" width={14} height={15} />
@@ -20,6 +20,7 @@ export default function CaseStudyVideo({ video, title, thumbnail }: Props) {
         video={video}
         title={title}
         thumbnail={thumbnail || undefined}
+        thumbnailAlt={thumbnailAlt}
         overlayColor="#00000099"
         playIcon={playIcon}
       />
@@ -51,7 +52,7 @@ export default function CaseStudyVideo({ video, title, thumbnail }: Props) {
           fill
           unoptimized
           src={thumbnail}
-          alt={title}
+          alt={thumbnailAlt}
           className="h-full w-full object-cover"
           loading="lazy"
         />

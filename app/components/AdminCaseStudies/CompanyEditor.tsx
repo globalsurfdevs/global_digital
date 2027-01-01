@@ -80,7 +80,15 @@ function Editor({ id }: { id?: string }) {
               </SectionCard>
               <SectionCard title="Listing card">
                 <div className="grid gap-4 md:grid-cols-2">
-                  <MediaField path="card.image" label="Card image" />
+                  <div className="flex flex-col gap-4">
+                    <MediaField path="card.image" label="Card image" />
+                    <TextField
+                      path="card.imageAlt"
+                      label="Card image alt text (optional)"
+                      placeholder={data.hero?.imageAlt?.trim() || data.name}
+                      hint="Describes the image for search engines and screen readers. When empty, the banner alt text is used, then the company name."
+                    />
+                  </div>
                   <CardServicesField />
                 </div>
               </SectionCard>
@@ -95,7 +103,12 @@ function Editor({ id }: { id?: string }) {
               <SectionCard title="Hero">
                 <div className="grid gap-4 md:grid-cols-2">
                   <MediaField path="hero.image" label="Banner image" hint="Best at 1920 × 910." />
-                  <TextField path="hero.imageAlt" label="Banner alt text" />
+                  <TextField
+                    path="hero.imageAlt"
+                    label="Banner alt text (optional)"
+                    placeholder={data.name}
+                    hint="Also used for this company's card in the listing and related case studies, unless the card has its own alt text. When empty, the company name is used."
+                  />
                   <TextField path="hero.title" label="Page title" rows={3} />
                   <TextField path="hero.description" label="Description" rows={5} />
                   <DigitalServicesField />

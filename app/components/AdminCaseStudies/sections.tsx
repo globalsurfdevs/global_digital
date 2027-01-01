@@ -255,7 +255,8 @@ export function OtherCaseStudiesFields({ companyId }: { companyId?: string }) {
   );
 }
 
-export const SeoFields = () => (
+/** `servicePage`: the page fills in its FAQ schema and the address and image of its article. */
+export const SeoFields = ({ servicePage = false }: { servicePage?: boolean }) => (
   <>
     <SectionCard title="Search results" description="Left empty, the page title and description are used.">
       <div className="grid gap-4 md:grid-cols-2">
@@ -275,7 +276,16 @@ export const SeoFields = () => (
       </div>
     </SectionCard>
     <SectionCard title="Structured data" description="Optional JSON-LD, without the script tag.">
-      <TextField path="seo.schema" label="JSON-LD" rows={6} />
+      <TextField
+        path="seo.schema"
+        label="JSON-LD"
+        rows={6}
+        hint={
+          servicePage
+            ? "Do not add FAQ schema here. It is created automatically from the questions in the “Testimonial and FAQ” tab, and any FAQPage block in this box is ignored. The page address and image of an Article are also filled in automatically."
+            : undefined
+        }
+      />
     </SectionCard>
   </>
 );
